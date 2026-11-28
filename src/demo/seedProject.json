@@ -1,0 +1,98 @@
+{
+ "id": "proj-demo-sungai-asam",
+ "referenceCode": "KRB-2026-001",
+ "category": "Hutan & Gambut",
+ "projectName": "Restorasi Gambut Sungai Asam",
+ "companyName": "PT Hutan Lestari Nusantara",
+ "villageLocation": "Desa Sungai Asam, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat",
+ "forestAreaHa": 12500,
+ "totalCarbonValueIDR": 14800000000,
+ "beneficialOwnerName": "Hendra Wiratama (nama fiktif)",
+ "controlPercentage": 51,
+ "affiliatedCompanies": "PT Gambut Hijau Mandiri, PT Sawit Sejahtera Kubu",
+ "integrityStatus": "lolos",
+ "shareCommunityPct": 40,
+ "sharePatrolPct": 20,
+ "shareStatePct": 15,
+ "shareCompanyPct": 25,
+ "disbursementProgressPct": 60,
+ "claimedReductionTon": 250000,
+ "verifiedReductionTon": 225000,
+ "projectPeriod": "Jan 2026 sampai Des 2035",
+ "newsHeadline": "Dana Karbon Rp 5,92 Miliar untuk Warga Desa Sungai Asam, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat dari Restorasi Gambut Sungai Asam",
+ "newsSummary30s": "Dari penjualan karbon senilai Rp 14,80 Miliar di kawasan 12.500 ha, masyarakat menerima 40% (Rp 5,92 Miliar). Saat ini 60% dana telah tersalurkan.",
+ "showForestMap": true,
+ "showBeneficialOwner": true,
+ "showCommunityFunds": true,
+ "publishedAt": "",
+ "heroImage": "",
+ "zones": [],
+ "vintageYear": "2026",
+ "documentInputs": {
+  "DRAM / PDD": {
+   "documentCode": "PDD-SGA-2026-001",
+   "issuedDate": "2026-01-10",
+   "issuer": "PT Hutan Lestari Nusantara",
+   "status": "Terverifikasi"
+  },
+  "Laporan Validasi": {
+   "documentCode": "VAL-023-2026-014",
+   "issuedDate": "2026-02-14",
+   "issuer": "PT Verifikasi Karbon Indonesia",
+   "status": "Terverifikasi"
+  },
+  "Laporan Verifikasi": {
+   "documentCode": "VER-023-2026-031",
+   "issuedDate": "2026-08-20",
+   "issuer": "PT Verifikasi Karbon Indonesia",
+   "status": "Terverifikasi"
+  },
+  "Dokumen Izin / Konsesi": {
+   "documentCode": "SK-PBPH-1123-2025",
+   "issuedDate": "2025-11-03",
+   "issuer": "Kementerian Kehutanan",
+   "status": "Terverifikasi"
+  },
+  "Kesepakatan Bagi Hasil Warga": {
+   "documentCode": "BH-SGA-2026-01",
+   "issuedDate": "2026-03-01",
+   "issuer": "Pemerintah Desa Sungai Asam",
+   "status": "Tersedia (Dalam Peninjauan)"
+  }
+ },
+ "transactionInputs": [
+  {
+   "id": "tx-mx0pw7i3",
+   "date": "2026-03-18",
+   "volumeUnits": 80000,
+   "pricePerUnitIDR": 110000,
+   "channel": "Bursa Karbon",
+   "buyerType": "Industri semen",
+   "offsetPurpose": "Kompensasi emisi pabrik 2026",
+   "retired": true
+  },
+  {
+   "id": "tx-mx0pw7qv",
+   "date": "2026-06-10",
+   "volumeUnits": 50000,
+   "pricePerUnitIDR": 120000,
+   "channel": "OTC (Perdagangan Langsung)",
+   "buyerType": "Maskapai penerbangan",
+   "offsetPurpose": "Program penerbangan netral karbon",
+   "retired": false
+  }
+ ],
+ "vvbName": "PT Verifikasi Karbon Indonesia (fiktif)",
+ "accreditationCode": "LVV-023-IDN",
+ "methodology": "Restorasi Lahan Gambut Terdegradasi",
+ "validationDate": "2026-02-14",
+ "verificationDate": "2026-08-20",
+ "registrationStage": "3. Verifikasi Capaian Emisi",
+ "bufferPct": 10,
+ "publicationStatus": "published",
+ "description": "Proyek ini memulihkan lahan gambut yang rusak dan membagi hasil penjualan karbon kepada warga desa sekitar.",
+ "siteLocation": "Kawasan Hidrologis Gambut Sungai Asam",
+ "forestAreaInfo": "Hutan produksi terbatas di lahan gambut dalam, sebagian bekas terbakar tahun 2019.",
+ "restorationInfo": "Pembasahan kembali 3.000 ha dengan 120 sekat kanal dan penanaman 50.000 bibit jelutung.",
+ "corporateStructure": "PT Wiratama Holding, PT Hutan Lestari Nusantara, Koperasi Tani Sungai Asam"
+}

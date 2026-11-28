@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  calculateBenefitBreakdown,
+  calculateNationalSrnSummary,
+  generateSrnRegistryNumber,
+  getSrnStageStepNumber,
+  rebalanceAllocations,
+  formatRupiah,
+  generateWhatsAppShareText,
+  INITIAL_GENERIC_PROJECTS,
+} from './carbonCalc';
+
+test('calculateBenefitBreakdown computes accurate Rupiah shares, football fields, and tree/car equivalents', () => {
+  const result = calculateBenefitBreakdown({
+    totalCarbonValueIDR: 40_000_000_000,
+    forestAreaHa: 10_000,
+    shareCommunityPct: 35,
+    sharePatrolPct: 25,
+    shareStatePct: 15,
+    shareCompanyPct: 25,
+    disbursementProgressPct: 80,
+    carbonUnitsIssued: 200_000,
+    carbonUnitsRetired: 150_000,
+  });
+
+  assert.equal(result.communityIDR, 14_000_000_000);
+  assert.equal(result.patrolIDR, 10_000_000_000);
+  assert.equal(result.stateIDR, 6_000_000_000);
+  assert.equal(result.companyIDR, 10_000_000_000);
+  assert.equal(result.disbursedCommunityIDR, 11_200_000_000);
+  assert.equal(result.pendingCommunityIDR, 2_800_000_000);
+  assert.equal(result.totalPct, 100);
+  assert.equal(result.isExact100, true);
+  assert.equal(result.footballFieldsEquivalent, 14000);
+  assert.equal(result.equivalentTreesPlanted, 9_000_000);
+  assert.equal(result.equivalentCarsOffRoad, 44_000);
+});
+
+test('SRN registry number generator and pipeline stage indexer work properly', () => {
+  const regNo = generateSrnRegistryNumber(418);
+  assert.equal(regNo, 'REG-11-PR-XI-2026-1418');
+  assert.equal(getSrnStageStepNumber('Data Umum'), 1);
+  assert.equal(getSrnStageStepNumber('Validasi'), 3);
+  assert.equal(getSrnStageStepNumber('SPE - Sertifikat Pengurangan Emisi'), 5);
+});
+
+test('calculateNationalSrnSummary aggregates total projects, emission reductions, SPE units, and community funds', () => {
+  const summary = calculateNationalSrnSummary(INITIAL_GENERIC_PROJECTS);
+  assert.equal(summary.totalProjects, 3);
+  assert.equal(summary.totalSpeIssuedTon, 265000 + 175000 + 95000);
+  assert.ok(summary.totalCommunityFundsIDR > 20_000_000_000);
+});
+
+test('rebalanceAllocations always maintains a 100% total across the 4 categories', () => {
+  const initial = {
+    shareCommunityPct: 35,
+    sharePatrolPct: 25,
+    shareStatePct: 15,
+    shareCompanyPct: 25,
+  };
+
+  const updated = rebalanceAllocations(initial, 'shareCommunityPct', 50);
+  const sum =
+    updated.shareCommunityPct +
+    updated.sharePatrolPct +
+    updated.shareStatePct +
+    updated.shareCompanyPct;
+
+  assert.equal(updated.shareCommunityPct, 50);
+  assert.equal(sum, 100);
+});
+
+test('formatRupiah and generateWhatsAppShareText include SRN registry details', () => {
+  assert.equal(formatRupiah(14_000_000_000), 'Rp 14.000.000.000');
+  assert.equal(formatRupiah(14_500_000_000, true), 'Rp 14,50 Miliar');
+  const first = INITIAL_GENERIC_PROJECTS[0];
+  const waText = generateWhatsAppShareText(first);
+  assert.ok(waText.includes(first.srnRegistryNumber));
+  assert.ok(waText.includes(first.villageLocation));
+});

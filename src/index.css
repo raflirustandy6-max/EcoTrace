@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Design token EcoTrace / Carbon Integrity Portal
+   Satu sumber warna dan tipografi agar delapan modul tampil konsisten.
+   ===================================================================== */
+@theme {
+  --color-brand-950: #08281a;
+  --color-brand-900: #0d3b1e;
+  --color-brand-800: #115230;
+  --color-brand-700: #146c38;
+  --color-brand-600: #178a45;
+  --color-brand-500: #1eb854;
+  --color-brand-100: #d7f0de;
+  --color-brand-50: #ecf7ef;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: #0f172a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Fokus keyboard selalu terlihat */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #146c38;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Target anchor tidak tertutup header sticky */
+  [id] {
+    scroll-margin-top: calc(var(--publik-header-h, 64px) + 64px);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: #146c38;
+}
+
+/* Transisi halus antar tahap alur input */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
