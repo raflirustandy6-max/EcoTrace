@@ -96,16 +96,44 @@ input[type="range"] {
    Animasi KarbonKita — halus dan singkat. Mati otomatis bila perangkat
    diatur "kurangi gerakan" (prefers-reduced-motion).
    ===================================================================== */
+/* Muncul saat digulir. Memakai @keyframes (bukan transition) agar animasi tetap
+   berjalan walaupun peramban sudah menghitung gaya elemen sebelum kelas dipasang.
+   Inilah penyebab animasi Beranda dulu "tidak muncul". */
 .kk-reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--kk-delay, 0ms);
 }
 .kk-reveal.kk-in {
-  opacity: 1;
-  transform: none;
+  animation: kk-reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--kk-delay, 0ms) both;
 }
+@keyframes kk-reveal-up {
+  from { opacity: 0; transform: translateY(48px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+/* Hero Beranda: judul, teks, tombol, dan kartu muncul berurutan saat halaman dibuka */
+.kk-hero > * {
+  animation: kk-hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kk-hero > :nth-child(1) { animation-delay: 100ms; }
+.kk-hero > :nth-child(2) { animation-delay: 300ms; }
+.kk-hero > :nth-child(3) { animation-delay: 500ms; }
+@keyframes kk-hero-rise {
+  from { opacity: 0; transform: translateY(40px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.kk-hero-card {
+  animation: kk-hero-card 1s cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
+}
+@keyframes kk-hero-card {
+  from { opacity: 0; transform: translateX(60px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+.kk-hero-card li {
+  animation: kk-step-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.kk-hero-card li:nth-child(1) { animation-delay: 800ms; }
+.kk-hero-card li:nth-child(2) { animation-delay: 950ms; }
+.kk-hero-card li:nth-child(3) { animation-delay: 1100ms; }
+.kk-hero-card li:nth-child(4) { animation-delay: 1250ms; }
 @keyframes kk-fade-up {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
@@ -126,14 +154,55 @@ input[type="range"] {
   to { transform: scale(1.08); }
 }
 .kk-kenburns { animation: kk-kenburns 22s ease-in-out infinite alternate; transform-origin: center; }
-/* Tombol utama sedikit terangkat saat diarahkan kursor */
-button[class*='bg-brand-7'], a[class*='bg-brand-7'] {
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+/* =====================================================================
+   Tombol: bereaksi halus saat diarahkan kursor dan saat ditekan.
+   - hover: tombol utama sedikit terangkat dengan bayangan
+   - ditekan: tombol mengecil sedikit (efek "membal") + riak cahaya dari titik klik
+   ===================================================================== */
+:is(button, [role='button'], [role='tab'], a[class*='rounded'], summary) {
+  transition-property: color, background-color, border-color, box-shadow, translate, scale, opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+:is(button, [role='button'], [role='tab'], a[class*='rounded']):not(:disabled):not([aria-disabled='true']):active {
+  scale: 0.94;
+  transition-duration: 0.08s;
 }
 button[class*='bg-brand-7']:not(:disabled):hover, a[class*='bg-brand-7']:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -8px rgba(20, 108, 56, 0.6);
+  translate: 0 -2px;
+  box-shadow: 0 10px 22px -10px rgba(20, 108, 56, 0.65);
+}
+button[class*='bg-brand-7']:not(:disabled):active, a[class*='bg-brand-7']:active {
+  translate: 0 0;
+  box-shadow: 0 3px 8px -4px rgba(20, 108, 56, 0.6);
+}
+:is(button, a)[class*='border-slate']:not(:disabled):hover {
+  box-shadow: 0 6px 16px -10px rgba(15, 23, 42, 0.35);
+}
+/* Riak saat diklik (dibuat oleh src/utils/animations.ts) */
+.kk-ripple-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.kk-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.3;
+  transform: translate(-50%, -50%) scale(0);
+  animation: kk-ripple 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes kk-ripple {
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kk-reveal, .kk-fade-up, .kk-pop, .kk-step-in, .kk-kenburns { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  .kk-reveal, .kk-fade-up, .kk-pop, .kk-step-in, .kk-kenburns, .kk-hero > *, .kk-hero-card, .kk-hero-card li { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-ripple { display: none; }
+  :is(button, [role='button'], [role='tab'], a[class*='rounded']):active { scale: none !important; }
 }

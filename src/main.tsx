@@ -1,9 +1,10 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
-import { installRevealAnimations } from './utils/animations';
+import { installPressRipple, installRevealAnimations } from './utils/animations';
 
 installRevealAnimations();
+installPressRipple();
 
 const root = createRoot(document.getElementById('root')!);
 

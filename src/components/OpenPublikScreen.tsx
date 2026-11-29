@@ -584,9 +584,9 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
         /* ===================================================================== */
         <main id="konten-utama" className="relative z-10 flex-1 w-full">
           {/* Hero: apa itu KarbonKita + cara membaca */}
-          <section className="bg-brand-50/70 border-b border-brand-100" aria-labelledby="hero-title">
+          <section className="bg-brand-50/70 border-b border-brand-100" aria-labelledby="hero-title" data-kk-reveal="hero">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
-              <div>
+              <div className="kk-hero">
                 <h1
                   id="hero-title"
                   className="text-3xl sm:text-[2.6rem] font-extrabold text-brand-900 tracking-tight leading-[1.15]"
@@ -618,7 +618,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                 </div>
               </div>
 
-              <Card className="!p-5 sm:!p-6">
+              <Card className="!p-5 sm:!p-6 kk-hero-card">
                 <h2 className="text-lg font-extrabold text-slate-900">Cara memakai portal ini</h2>
                 <ol className="mt-4 space-y-4">
                   {[
