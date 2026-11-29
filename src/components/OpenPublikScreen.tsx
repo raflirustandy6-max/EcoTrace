@@ -1482,7 +1482,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                       </div>
 
                       {((selectedProject.showForestMap && selectedProject.zones.length > 0) || selectedProject.showBeneficialOwner) && (
-                        <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="mt-6 grid grid-cols-1 gap-6">
                           {/* Peta lokasi hutan */}
                           {selectedProject.showForestMap && selectedProject.zones.length > 0 && (
                             <div className="rounded-2xl border border-slate-200 p-5">
