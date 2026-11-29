@@ -151,25 +151,25 @@ export const VerificationModule: React.FC<{ modules: Mods }> = ({ modules: { ver
 
       {/* Klaim vs hasil: dua sisi yang dibedakan dengan jelas */}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-[1fr_1fr_0.9fr] gap-3 tabular-nums">
-        <div className="rounded-xl border border-slate-300 border-dashed bg-white p-4">
-          <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Klaim perusahaan</div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-700">
+        <div className="rounded-xl border border-sky-300 bg-sky-50 shadow-sm p-4">
+          <div className="text-xs font-bold uppercase tracking-wide text-sky-800">Klaim perusahaan</div>
+          <div className="mt-1 text-2xl font-extrabold text-sky-900">
             {formatNumberID(verification.claimedReductionTon)} <span className="text-sm font-semibold"><Term k="tco2e" /></span>
           </div>
           <p className="mt-1 text-[13px] text-slate-600">Angka yang diajukan pelaksana proyek.</p>
         </div>
-        <div className="rounded-xl border-2 border-brand-700 bg-brand-50 p-4">
-          <div className="text-xs font-bold uppercase tracking-wide text-brand-700">Hasil verifikasi independen</div>
-          <div className="mt-1 text-2xl font-extrabold text-brand-800">
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 shadow-sm p-4">
+          <div className="text-xs font-bold uppercase tracking-wide text-emerald-800">Hasil verifikasi independen</div>
+          <div className="mt-1 text-2xl font-extrabold text-emerald-900">
             {formatNumberID(verification.verifiedReductionTon)} <span className="text-sm font-semibold">tCO2e</span>
           </div>
-          <p className="mt-1 text-[13px] text-brand-800">
+          <p className="mt-1 text-[13px] text-slate-600">
             Disahkan <strong>{verification.verificationRatioPct}%</strong> dari klaim.
           </p>
         </div>
-        <div className={`rounded-xl border p-4 ${ok ? 'border-slate-200 bg-slate-50' : 'border-rose-200 bg-rose-50'}`}>
-          <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Selisih</div>
-          <div className={`mt-1 text-2xl font-extrabold ${ok ? 'text-slate-800' : 'text-rose-700'}`}>
+        <div className={`rounded-xl border shadow-sm p-4 ${ok ? 'border-amber-300 bg-amber-50' : 'border-rose-300 bg-rose-50'}`}>
+          <div className={`text-xs font-bold uppercase tracking-wide ${ok ? 'text-amber-800' : 'text-rose-800'}`}>Selisih</div>
+          <div className={`mt-1 text-2xl font-extrabold ${ok ? 'text-amber-900' : 'text-rose-700'}`}>
             −{formatNumberID(verification.discrepancyTon)} <span className="text-sm font-semibold">tCO2e</span>
           </div>
           <p className="mt-1 text-[13px] text-slate-600">
@@ -330,7 +330,7 @@ export const UnitTrackingModule: React.FC<{ modules: Mods }> = ({ modules: { uni
         </div>
         <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {segs.map((s) => (
-            <li key={s.key} className="rounded-xl border border-slate-200 p-3.5">
+            <li key={s.key} className="rounded-xl border p-3.5 shadow-sm" style={{ background: `${s.color}14`, borderColor: `${s.color}80` }}>
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
                 <span className="w-3 h-3 rounded-sm shrink-0" style={{ background: s.color }} aria-hidden="true" />
                 {s.term ? <Term k={s.term}>{s.label}</Term> : s.label}
@@ -414,19 +414,19 @@ export const TransactionsModule: React.FC<{ modules: Mods; project: CarbonProjec
       />
 
       <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
-        <div className="rounded-xl bg-brand-50 border border-brand-100 p-4">
-          <div className="text-sm font-semibold text-brand-800">Total nilai penjualan</div>
-          <div className="mt-1 text-2xl font-extrabold text-brand-800">{formatRupiah(totalVal, true)}</div>
-          <div className="text-xs text-brand-800/80">{formatRupiah(totalVal)}</div>
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 shadow-sm p-4">
+          <div className="text-sm font-semibold text-emerald-800">Total nilai penjualan</div>
+          <div className="mt-1 text-2xl font-extrabold text-emerald-900">{formatRupiah(totalVal, true)}</div>
+          <div className="text-xs text-slate-600">{formatRupiah(totalVal)}</div>
         </div>
-        <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-          <div className="text-sm font-semibold text-slate-700">Unit terjual</div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">{formatNumberID(totalVol)}</div>
+        <div className="rounded-xl border border-sky-300 bg-sky-50 shadow-sm p-4">
+          <div className="text-sm font-semibold text-sky-800">Unit terjual</div>
+          <div className="mt-1 text-2xl font-extrabold text-sky-900">{formatNumberID(totalVol)}</div>
           <div className="text-xs text-slate-600">{transactions.length} transaksi</div>
         </div>
-        <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
-          <div className="text-sm font-semibold text-slate-700">Harga rata-rata per unit</div>
-          <div className="mt-1 text-2xl font-extrabold text-slate-900">{formatRupiah(avg)}</div>
+        <div className="rounded-xl border border-amber-300 bg-amber-50 shadow-sm p-4">
+          <div className="text-sm font-semibold text-amber-800">Harga rata-rata per unit</div>
+          <div className="mt-1 text-2xl font-extrabold text-amber-900">{formatRupiah(avg)}</div>
           <div className="text-xs text-slate-600">per ton CO2e</div>
         </div>
       </div>

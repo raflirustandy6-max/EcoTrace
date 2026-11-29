@@ -61,22 +61,25 @@ export const PRIORITY_COLORS: Record<string, string> = {
   critical: 'bg-rose-100 text-rose-700',
 };
 
+/** Status yang ditampilkan. Tahap rujukan ke instansi tidak dipakai pada portal ini. */
+export const VISIBLE_STATUSES = COMPLAINT_STATUSES.filter((s) => s.id !== 'referred');
+
 /** Stepper status vertikal yang menandai tahap selesai, tahap aktif, dan tahap berikutnya. */
 export const StatusStepper: React.FC<{
   current: ComplaintStatusId;
   timeline: { status: ComplaintStatusId; at: string; publicNote?: string }[];
 }> = ({ current, timeline }) => {
-  const currentIdx = COMPLAINT_STATUSES.findIndex((s) => s.id === current);
+  const currentIdx = VISIBLE_STATUSES.findIndex((s) => s.id === current);
   return (
     <ol className="relative space-y-0">
-      {COMPLAINT_STATUSES.map((s, idx) => {
+      {VISIBLE_STATUSES.map((s, idx) => {
         const entry = [...timeline].reverse().find((t) => t.status === s.id);
         const done = idx < currentIdx || (current === 'closed' && idx === currentIdx);
         const active = idx === currentIdx && current !== 'closed';
         const skipped = idx < currentIdx && !entry;
         return (
           <li key={s.id} className="flex gap-3 pb-5 last:pb-0 relative">
-            {idx < COMPLAINT_STATUSES.length - 1 && (
+            {idx < VISIBLE_STATUSES.length - 1 && (
               <span className={`absolute left-[11px] top-6 bottom-0 w-0.5 ${idx < currentIdx ? 'bg-[#1EB854]' : 'bg-slate-200'}`} aria-hidden="true" />
             )}
             <span className="relative z-10 mt-0.5 shrink-0">
@@ -108,38 +111,4 @@ export const StatusStepper: React.FC<{
   );
 };
 
-export const NotOfficialBanner: React.FC<{ compact?: boolean }> = ({ compact }) => (
-  <div className={`flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 leading-relaxed ${compact ? 'px-3 py-2 text-xs' : 'px-4 py-3 text-sm'}`}>
-    <Info className="w-4 h-4 shrink-0 mt-0.5" />
-    <p>
-      <strong>Penting:</strong> laporan yang dikirim melalui portal ini <strong>belum otomatis menjadi pengaduan resmi</strong> di KLH/BPLH
-      (e-GAKKUM LH atau SP4N-LAPOR!) maupun instansi lain. Portal ini belum terhubung langsung dengan sistem pemerintah. Untuk
-      pengaduan resmi, ajukan juga melalui kanal resmi menggunakan ringkasan yang disediakan.
-    </p>
-  </div>
-);
 
-/** Penanda bahwa modul ini prototype kompetisi, bukan kanal pengaduan resmi yang beroperasi. */
-export const PrototypeNotice: React.FC = () => (
-  <div className="flex items-start gap-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-950 px-4 py-2.5 text-[13px] leading-relaxed">
-    <Info className="w-4 h-4 shrink-0 mt-0.5" />
-    <p>
-      <strong>Prototype demonstrasi</strong> (Integrity Policy Brief Competition ID FEST 2026). Penyimpanan berkas JSON dan akun demo belum
-      layak untuk menerima pengaduan masyarakat sesungguhnya. Gunakan data fiktif saat mencoba; untuk pengaduan nyata gunakan kanal resmi di bawah.
-    </p>
-  </div>
-);
-
-export const ExternalChannelButton: React.FC<{ name: string; url: string; primary?: boolean }> = ({ name, url, primary }) => (
-  <a
-    href={url}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition ${
-      primary ? 'bg-brand-700 hover:bg-brand-900 text-white' : 'border border-slate-300 bg-white hover:bg-slate-50 text-slate-700'
-    }`}
-  >
-    <span>Buka {name}</span>
-    <ExternalLink className="w-3.5 h-3.5" />
-  </a>
-);

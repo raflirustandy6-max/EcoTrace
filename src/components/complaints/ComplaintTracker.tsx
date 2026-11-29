@@ -77,17 +77,6 @@ export const ComplaintTracker: React.FC<{ initialTicket?: string; initialCode?: 
             <strong>Status saat ini:</strong> {statusInfo(data.status).desc}
           </p>
           <StatusStepper current={data.status} timeline={data.timeline} />
-          {(data.referredTo?.length ?? 0) > 0 && (
-            <div className="mt-5 text-xs text-slate-600">
-              <strong>Dirujuk ke:</strong> {data.referredTo!.join('; ')}
-            </div>
-          )}
-          {data.officialReferences.length > 0 && (
-            <div className="mt-2 text-xs text-slate-600">
-              <strong>Nomor laporan di kanal resmi:</strong>{' '}
-              {data.officialReferences.map((r) => `${r.channel}: ${r.reference}`).join('; ')}
-            </div>
-          )}
         </div>
       )}
     </div>

@@ -13,7 +13,7 @@ import {
   type FieldErrors,
 } from '../../../shared/complaints';
 import { ApiError, apiForm, formatBytes } from './api';
-import { Field, NotOfficialBanner, btnPrimary, btnSecondary, cardCls, inputCls, inputErrCls } from './ui';
+import { Field, btnPrimary, btnSecondary, cardCls, inputCls, inputErrCls } from './ui';
 
 export interface SubmitResult {
   ticket: string;
@@ -434,7 +434,7 @@ export const ComplaintForm: React.FC<{
           <h3 className="text-lg font-bold text-slate-800">Persetujuan dan pemberitahuan pemrosesan data</h3>
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 space-y-2 leading-relaxed">
             <p><strong>Data apa yang kami proses?</strong> Informasi proyek, isi laporan, berkas bukti, serta nama dan kontak Anda (kecuali anonim).</p>
-            <p><strong>Untuk apa?</strong> Hanya untuk menelaah, menindaklanjuti, merujuk ke instansi berwenang, dan menyusun statistik agregat tanpa identitas.</p>
+            <p><strong>Untuk apa?</strong> Hanya untuk menelaah, menindaklanjuti, dan menyusun statistik agregat tanpa identitas.</p>
             <p><strong>Siapa yang dapat melihat?</strong> Identitas, kontak, kronologi, dan bukti hanya dapat diakses Complaint Officer dan Regulator/Auditor berwenang. Komite manfaat proyek hanya melihat status dan tindakan korektif. Publik hanya melihat statistik agregat.</p>
             <p><strong>Hak Anda</strong> sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: meminta informasi, akses, perbaikan, dan penghapusan data, serta menarik persetujuan, dengan menghubungi pengelola portal dan menyebutkan nomor tiket. Penarikan persetujuan dapat menghentikan penanganan.</p>
             <p><strong>Penyimpanan:</strong> data disimpan terenkripsi selama penanganan dan masa retensi yang ditetapkan pengelola, lalu dihapus atau dianonimkan.</p>
@@ -444,7 +444,7 @@ export const ComplaintForm: React.FC<{
               ['dataProcessing', 'Saya menyetujui pemrosesan data pribadi saya sebagaimana dijelaskan di atas.'],
               ['goodFaith', 'Saya menyatakan laporan ini disampaikan dengan itikad baik dan sesuai dengan yang saya ketahui. Saya memahami bahwa laporan palsu yang disengaja dapat menimbulkan konsekuensi hukum.'],
               ['confidentialityUnderstood', 'Saya memahami bahwa identitas saya dirahasiakan dari publik, tetapi dapat diakses petugas berwenang dan dapat diminta instansi penegak hukum sesuai ketentuan peraturan perundang-undangan.'],
-              ['dataUseForHandling', 'Saya menyetujui penggunaan data laporan untuk penanganan pengaduan, termasuk rujukan ke instansi berwenang, sesuai ketentuan.'],
+              ['dataUseForHandling', 'Saya menyetujui penggunaan data laporan untuk penanganan pengaduan sesuai ketentuan.'],
             ] as const
           ).map(([key, text]) => (
             <div key={key}>
@@ -482,7 +482,6 @@ export const ComplaintForm: React.FC<{
               <dd className="text-slate-700 whitespace-pre-wrap text-xs max-h-40 overflow-auto rounded-lg bg-slate-50 p-3">{input.incident.chronology}</dd>
             </div>
           </dl>
-          <NotOfficialBanner />
           {serverError && (
             <div role="alert" className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-700">
               {serverError}

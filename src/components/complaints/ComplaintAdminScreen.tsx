@@ -4,8 +4,6 @@ import { BrandLogo } from '../BrandLogo';
 import { IconButton } from '../ui';
 import {
   COMPLAINT_CATEGORIES,
-  COMPLAINT_STATUSES,
-  OFFICIAL_CHANNELS,
   PRIORITIES,
   ROLES,
   can,
@@ -17,7 +15,7 @@ import {
   type RoleId,
 } from '../../../shared/complaints';
 import { ApiError, apiDownload, apiForm, apiGet, apiSend, formatBytes, formatDateTimeID } from './api';
-import { Field, PRIORITY_COLORS, StatusBadge, StatusStepper, btnPrimary, btnSecondary, cardCls, inputCls } from './ui';
+import { Field, PRIORITY_COLORS, StatusBadge, StatusStepper, VISIBLE_STATUSES, btnPrimary, btnSecondary, cardCls, inputCls } from './ui';
 
 interface StaffUser {
   sub: string;
@@ -267,13 +265,13 @@ const StaffWorkspace: React.FC<{ token: string; user: StaffUser; onUnauthorized:
           {/* Ringkasan beban kerja (dari daftar yang sedang tampil) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              { label: 'Total sesuai filter', value: rows.length, tone: 'text-slate-900' },
-              { label: 'Baru masuk', value: rows.filter((r) => r.status === 'submitted' || r.status === 'received').length, tone: 'text-sky-800' },
-              { label: 'Sedang diproses', value: rows.filter((r) => r.status !== 'submitted' && r.status !== 'received' && r.status !== 'closed').length, tone: 'text-amber-800' },
-              { label: 'Prioritas tinggi', value: rows.filter((r) => r.priority === 'high' || r.priority === 'critical').length, tone: 'text-rose-700' },
+              { label: 'Total sesuai filter', value: rows.length, tone: 'text-emerald-900', card: 'border-emerald-300 bg-emerald-50', lab: 'text-emerald-800' },
+              { label: 'Baru masuk', value: rows.filter((r) => r.status === 'submitted' || r.status === 'received').length, tone: 'text-sky-900', card: 'border-sky-300 bg-sky-50', lab: 'text-sky-800' },
+              { label: 'Sedang diproses', value: rows.filter((r) => r.status !== 'submitted' && r.status !== 'received' && r.status !== 'closed').length, tone: 'text-amber-900', card: 'border-amber-300 bg-amber-50', lab: 'text-amber-800' },
+              { label: 'Prioritas tinggi', value: rows.filter((r) => r.priority === 'high' || r.priority === 'critical').length, tone: 'text-rose-800', card: 'border-rose-300 bg-rose-50', lab: 'text-rose-800' },
             ].map((t) => (
-              <div key={t.label} className={`${cardCls} p-4`}>
-                <div className="text-sm font-semibold text-slate-600">{t.label}</div>
+              <div key={t.label} className={`rounded-2xl border shadow-sm p-4 ${t.card}`}>
+                <div className={`text-sm font-semibold ${t.lab}`}>{t.label}</div>
                 <div className={`mt-1 text-2xl font-extrabold tabular-nums ${t.tone}`}>{loading ? '…' : t.value}</div>
               </div>
             ))}
@@ -300,7 +298,7 @@ const StaffWorkspace: React.FC<{ token: string; user: StaffUser; onUnauthorized:
               <label htmlFor="flt-status" className="block text-xs font-semibold text-slate-700 mb-1">Status</label>
               <select id="flt-status" className={inputCls} value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
                 <option value="">Semua status</option>
-                {COMPLAINT_STATUSES.map((s) => (
+                {VISIBLE_STATUSES.map((s) => (
                   <option key={s.id} value={s.id}>{s.label} · {s.labelId}</option>
                 ))}
               </select>
@@ -394,7 +392,6 @@ const ComplaintDetail: React.FC<{ id: string; token: string; user: StaffUser; on
   const [statusTo, setStatusTo] = useState('');
   const [publicNote, setPublicNote] = useState('');
   const [note, setNote] = useState({ text: '', type: 'follow_up', visibility: 'internal' });
-  const [referral, setReferral] = useState({ channel: '', officialReference: '', note: '' });
   const [resolution, setResolution] = useState({ resolutionSummary: '', correctiveSummary: '' });
   const [files, setFiles] = useState<FileList | null>(null);
   const [audit, setAudit] = useState<any[]>([]);
@@ -426,7 +423,7 @@ const ComplaintDetail: React.FC<{ id: string; token: string; user: StaffUser; on
   };
 
   if (!d) return <div className="text-sm text-slate-500">Memuat…</div>;
-  const nextStatuses = COMPLAINT_STATUSES.filter((s) => isAllowedTransition(d.status, s.id));
+  const nextStatuses = VISIBLE_STATUSES.filter((s) => isAllowedTransition(d.status, s.id));
 
   return (
     <div className="space-y-5">
@@ -629,47 +626,6 @@ const ComplaintDetail: React.FC<{ id: string; token: string; user: StaffUser; on
             </section>
           )}
 
-          <section className={`${cardCls} p-5 space-y-3`}>
-            <h2 className="text-sm font-bold">Instansi tujuan &amp; rujukan</h2>
-            <ul className="space-y-2">
-              {d.recommendations.map((r: any) => (
-                <li key={r.channel.id} className="text-xs rounded-lg border border-slate-200 px-3 py-2">
-                  <div className="font-semibold">{r.channel.name} {r.primary && <span className="text-[#146C38]">(utama)</span>}</div>
-                  <div className="text-slate-500">{r.reason}</div>
-                  <div className="mt-1 text-xs font-semibold text-amber-700">Mode: {r.mode === 'api' ? 'integrasi API' : 'rujukan manual (link-out) — belum terintegrasi'}</div>
-                  {r.channel.url && (
-                    <a className="text-[#146C38] font-semibold underline" href={r.channel.url} target="_blank" rel="noopener noreferrer">Buka kanal resmi</a>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {d.referrals.length > 0 && (
-              <div className="text-xs">
-                <div className="font-semibold mb-1">Riwayat rujukan</div>
-                {d.referrals.map((r: any) => (
-                  <div key={r.id} className="text-slate-600">
-                    {formatDateTimeID(r.at)} · {OFFICIAL_CHANNELS[r.channel as ChannelId].name} {r.officialReference && `· No. resmi ${r.officialReference}`}
-                  </div>
-                ))}
-              </div>
-            )}
-            {can(user.role, 'assignAuthority') && (
-              <div className="space-y-2 pt-2 border-t border-slate-100">
-                <select aria-label="Kanal rujukan" className={inputCls} value={referral.channel} onChange={(e) => setReferral({ ...referral, channel: e.target.value })}>
-                  <option value="">— Catat rujukan ke… —</option>
-                  {Object.values(OFFICIAL_CHANNELS).map((c) => (
-                    <option key={c.id} value={c.id}>{c.name}</option>
-                  ))}
-                </select>
-                <input aria-label="Nomor laporan resmi" className={inputCls} placeholder="No. tiket di kanal resmi (jika sudah diajukan)" value={referral.officialReference} onChange={(e) => setReferral({ ...referral, officialReference: e.target.value })} />
-                <input aria-label="Unit penanggung jawab" className={inputCls} placeholder="Catatan rujukan / unit penanggung jawab" value={referral.note} onChange={(e) => setReferral({ ...referral, note: e.target.value })} />
-                <button type="button" className={`${btnSecondary} w-full`} disabled={!referral.channel} onClick={() => act(() => apiSend(`/api/staff/complaints/${id}/referrals`, 'POST', referral, token).then(() => setReferral({ channel: '', officialReference: '', note: '' })), 'Rujukan dicatat. Pengajuan ke kanal resmi tetap dilakukan manual oleh petugas.')}>
-                  Catat rujukan
-                </button>
-                <p className="text-xs text-slate-500">Mencatat rujukan tidak mengirim data ke instansi. Ajukan melalui kanal resmi, lalu isi nomor laporannya di sini.</p>
-              </div>
-            )}
-          </section>
 
           <section className={`${cardCls} p-5`}>
             <h2 className="text-sm font-bold mb-3">Riwayat status</h2>

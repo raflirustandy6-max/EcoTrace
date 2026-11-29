@@ -63,6 +63,17 @@ export const SectionHeader: React.FC<{
   );
 };
 
+/* ------------------------------------------------------------ Warna kartu ringkasan */
+/** Palet kartu ringkasan agar setiap kelompok kartu tampil berbingkai dan berwarna seimbang. */
+export type CardTone = 'emerald' | 'sky' | 'amber' | 'violet' | 'rose';
+export const CARD_TONES: Record<CardTone, { card: string; label: string; value: string }> = {
+  emerald: { card: 'bg-emerald-50 border-emerald-300', label: 'text-emerald-800', value: 'text-emerald-900' },
+  sky: { card: 'bg-sky-50 border-sky-300', label: 'text-sky-800', value: 'text-sky-900' },
+  amber: { card: 'bg-amber-50 border-amber-300', label: 'text-amber-800', value: 'text-amber-900' },
+  violet: { card: 'bg-violet-50 border-violet-300', label: 'text-violet-800', value: 'text-violet-900' },
+  rose: { card: 'bg-rose-50 border-rose-300', label: 'text-rose-800', value: 'text-rose-900' },
+};
+
 /* ------------------------------------------------------------ StatTile */
 export const StatTile: React.FC<{
   label: React.ReactNode;
@@ -70,7 +81,7 @@ export const StatTile: React.FC<{
   unit?: React.ReactNode;
   measures?: React.ReactNode;
   footnote?: React.ReactNode;
-  tone?: 'default' | 'brand' | 'highlight';
+  tone?: 'default' | 'brand' | 'highlight' | CardTone;
   className?: string;
 }> = ({ label, value, unit, measures, footnote, tone = 'default', className = '' }) => {
   const toneCls =
@@ -78,11 +89,14 @@ export const StatTile: React.FC<{
       ? 'bg-brand-800 border-brand-800 text-white'
       : tone === 'brand'
         ? 'bg-brand-50 border-brand-100'
-        : 'bg-white border-slate-300 shadow-sm';
+        : tone in CARD_TONES
+          ? `${CARD_TONES[tone as CardTone].card} shadow-sm`
+          : 'bg-white border-slate-300 shadow-sm';
   const sub = tone === 'highlight' ? 'text-emerald-100' : 'text-slate-600';
+  const labelCls = tone === 'highlight' ? 'text-white' : tone in CARD_TONES ? CARD_TONES[tone as CardTone].label : 'text-slate-800';
   return (
     <div className={`rounded-2xl border p-5 ${toneCls} ${className}`}>
-      <div className={`text-sm font-semibold ${tone === 'highlight' ? 'text-white' : 'text-slate-800'}`}>{label}</div>
+      <div className={`text-sm font-semibold ${labelCls}`}>{label}</div>
       <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
         <span className={`text-3xl font-extrabold tracking-tight tabular-nums ${tone === 'highlight' ? 'text-white' : 'text-slate-900'}`}>
           {value}

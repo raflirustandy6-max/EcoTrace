@@ -50,6 +50,7 @@ import {
   integrityLabel,
   type IntegrityStatus,
   DEFAULT_HERO_IMAGE,
+  assetUrl,
 } from '../utils/carbonCalc';
 
 interface OpenPublikScreenProps {
@@ -737,7 +738,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
               />
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatTile
-                  tone="highlight"
+                  tone="emerald"
                   label="Dana diterima Kas Desa"
                   value={formatRupiah(aggregateKPIs.totalDisbursedVillageIDR, true)}
                   measures={`${
@@ -747,16 +748,19 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                   }% dari hak warga ${formatRupiah(aggregateKPIs.totalAllocatedVillageIDR, true)}`}
                 />
                 <StatTile
+                  tone="sky"
                   label="Rata-rata bagian warga"
                   value={`${aggregateKPIs.avgCommunityPct.toFixed(1).replace('.', ',')}%`}
                   measures="Porsi penjualan karbon untuk masyarakat desa."
                 />
                 <StatTile
+                  tone="amber"
                   label="Total nilai karbon terjual"
                   value={formatRupiah(aggregateKPIs.totalCarbonIDR, true)}
                   measures={`Dari ${aggregateKPIs.totalProjects} proyek.`}
                 />
                 <StatTile
+                  tone="violet"
                   label="Proyek dipantau"
                   value={aggregateKPIs.totalProjects}
                   unit="proyek"
@@ -1312,17 +1316,19 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                     {/* Empat angka kunci */}
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                       <StatTile
-                        tone="highlight"
+                        tone="emerald"
                         label="Hak warga desa"
                         value={formatRupiah(breakdown.communityIDR, true)}
                         measures={`${selectedProject.shareCommunityPct}% dari total penjualan ${formatRupiah(selectedProject.totalCarbonValueIDR, true)}.`}
                       />
                       <StatTile
+                        tone="sky"
                         label="Sudah cair ke Kas Desa"
                         value={`${selectedProject.disbursementProgressPct}%`}
                         measures={`${formatRupiah(breakdown.disbursedCommunityIDR, true)} diterima, ${formatRupiah(breakdown.pendingCommunityIDR, true)} belum.`}
                       />
                       <StatTile
+                        tone="amber"
                         label="Klaim yang terbukti"
                         value={claimedTon > 0 ? `${verificationRatio}%` : 'Belum diisi'}
                         measures={
@@ -1332,6 +1338,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                         }
                       />
                       <StatTile
+                        tone="violet"
                         label="Skor integritas (CPIR)"
                         value={modules.cpir.overallScore.toFixed(1).replace('.', ',')}
                         unit="/ 5,0"
@@ -1386,7 +1393,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div>
                           <img
-                            src={selectedProject.heroImage || DEFAULT_HERO_IMAGE}
+                            src={assetUrl(selectedProject.heroImage || DEFAULT_HERO_IMAGE)}
                             alt={`Kawasan ${selectedProject.projectName}`}
                             referrerPolicy="no-referrer"
                             className="w-full h-56 sm:h-64 object-cover rounded-2xl border border-slate-200"
@@ -1643,16 +1650,16 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                       {selectedProject.showCommunityFunds ? (
                         <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6">
                           <div className="space-y-4">
-                            <div className="rounded-2xl bg-brand-800 text-white p-5">
-                              <div className="text-sm font-semibold text-emerald-100">Hak warga desa</div>
-                              <div className="mt-1 text-3xl font-extrabold tabular-nums">{formatRupiah(breakdown.communityIDR)}</div>
-                              <div className="mt-1 text-sm text-emerald-100">
+                            <div className="rounded-2xl border border-emerald-300 bg-emerald-50 shadow-sm p-5">
+                              <div className="text-sm font-semibold text-emerald-800">Hak warga desa</div>
+                              <div className="mt-1 text-3xl font-extrabold tabular-nums text-emerald-900">{formatRupiah(breakdown.communityIDR)}</div>
+                              <div className="mt-1 text-sm text-slate-600">
                                 {selectedProject.shareCommunityPct}% dari total penjualan {formatRupiah(selectedProject.totalCarbonValueIDR)}
                               </div>
                             </div>
-                            <div className="rounded-2xl border border-slate-200 p-5">
+                            <div className="rounded-2xl border border-sky-300 bg-sky-50 shadow-sm p-5">
                               <div className="flex items-baseline justify-between gap-2">
-                                <div className="text-sm font-bold text-slate-900">Progres pencairan ke Kas Desa</div>
+                                <div className="text-sm font-bold text-sky-900">Progres pencairan ke Kas Desa</div>
                                 <div className="text-2xl font-extrabold tabular-nums text-brand-700">
                                   {selectedProject.disbursementProgressPct}%
                                 </div>
@@ -1668,12 +1675,12 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                                 <div className="h-full bg-brand-600 rounded-full" style={{ width: `${selectedProject.disbursementProgressPct}%` }} />
                               </div>
                               <dl className="mt-3 grid grid-cols-2 gap-3 text-sm tabular-nums">
-                                <div className="rounded-lg bg-emerald-50 p-3">
-                                  <dt className="text-xs font-semibold text-emerald-900">Sudah cair</dt>
+                                <div className="rounded-lg border border-emerald-300 bg-white p-3">
+                                  <dt className="text-xs font-semibold text-emerald-800">Sudah cair</dt>
                                   <dd className="font-bold text-emerald-900">{formatRupiah(breakdown.disbursedCommunityIDR)}</dd>
                                 </div>
-                                <div className="rounded-lg bg-slate-100 p-3">
-                                  <dt className="text-xs font-semibold text-slate-700">Belum cair</dt>
+                                <div className="rounded-lg border border-amber-300 bg-white p-3">
+                                  <dt className="text-xs font-semibold text-amber-800">Belum cair</dt>
                                   <dd className="font-bold text-slate-900">{formatRupiah(breakdown.pendingCommunityIDR)}</dd>
                                 </div>
                               </dl>
@@ -1744,11 +1751,11 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                       />
                       <dl className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
                         {[
-                          { t: 'Laporan untuk proyek ini', n: complaintInfo?.total ?? 0, cls: 'border-brand-500 text-brand-800' },
-                          { t: 'Sedang diproses', n: complaintInfo?.inProgress ?? 0, cls: 'border-amber-400 text-amber-800' },
-                          { t: 'Selesai', n: complaintInfo?.resolved ?? 0, cls: 'border-emerald-500 text-emerald-800' },
+                          { t: 'Laporan untuk proyek ini', n: complaintInfo?.total ?? 0, cls: 'border-sky-300 bg-sky-50 text-sky-900' },
+                          { t: 'Sedang diproses', n: complaintInfo?.inProgress ?? 0, cls: 'border-amber-300 bg-amber-50 text-amber-900' },
+                          { t: 'Selesai', n: complaintInfo?.resolved ?? 0, cls: 'border-emerald-300 bg-emerald-50 text-emerald-900' },
                         ].map((x) => (
-                          <div key={x.t} className={`rounded-xl border-2 bg-white px-4 py-4 text-center shadow-sm ${x.cls}`}>
+                          <div key={x.t} className={`rounded-xl border px-4 py-4 text-center shadow-sm ${x.cls}`}>
                             <dt className="text-sm font-semibold text-slate-700">{x.t}</dt>
                             <dd className="mt-1 text-3xl font-extrabold">{x.n}</dd>
                           </div>

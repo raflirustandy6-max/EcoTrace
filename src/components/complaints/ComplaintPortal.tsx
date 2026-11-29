@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { BarChart3, FilePlus2, Landmark, Search } from 'lucide-react';
+import { BarChart3, FilePlus2, Search } from 'lucide-react';
 import type { CarbonProject } from '../../utils/carbonCalc';
-import { OFFICIAL_CHANNELS, type ComplaintInput } from '../../../shared/complaints';
+import { type ComplaintInput } from '../../../shared/complaints';
 import { ComplaintForm, type SubmitResult } from './ComplaintForm';
 import { ComplaintReceipt } from './ComplaintReceipt';
 import { ComplaintStats } from './ComplaintStats';
 import { ComplaintTracker } from './ComplaintTracker';
-import { ExternalChannelButton } from './ui';
 
 type PortalTab = 'ajukan' | 'lacak' | 'statistik';
 
@@ -39,7 +38,7 @@ export const ComplaintPortal: React.FC<{ projects: CarbonProject[]; initialProje
           {[
             { t: 'Kirim Laporan', d: 'Isi formulir pengaduan secara lengkap dan jelas.' },
             { t: 'Simpan Nomor Tiket', d: 'Catat nomor tiket dan kode akses Anda.' },
-            { t: 'Proses Verifikasi', d: 'Petugas memeriksa laporan lalu meneruskannya ke instansi.' },
+            { t: 'Proses Verifikasi', d: 'Petugas memeriksa laporan lalu menindaklanjutinya.' },
             { t: 'Pantau Status', d: 'Lihat perkembangan laporan melalui menu Lacak Pengaduan.' },
           ].map((s, i, arr) => (
             <li key={s.t} className="relative">
@@ -106,22 +105,6 @@ export const ComplaintPortal: React.FC<{ projects: CarbonProject[]; initialProje
       {tab === 'lacak' && <ComplaintTracker initialTicket={trackCreds?.ticket} initialCode={trackCreds?.code} />}
       {tab === 'statistik' && <ComplaintStats />}
 
-      <section className="mt-12 rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 text-sm font-bold text-slate-800">
-          <Landmark className="w-4 h-4 text-[#146C38]" /> Kanal pengaduan resmi pemerintah
-        </h2>
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[OFFICIAL_CHANNELS.egakkum, OFFICIAL_CHANNELS.sp4n_lapor].map((ch) => (
-            <div key={ch.id} className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-sm font-bold text-slate-800">{ch.name}</div>
-              <p className="mt-1 text-xs text-slate-600">{ch.scope}</p>
-              <div className="mt-3">
-                <ExternalChannelButton name={ch.name.split(' (')[0]} url={ch.url!} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
     </main>
   );
 };

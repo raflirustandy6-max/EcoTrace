@@ -6,15 +6,9 @@ const root = createRoot(document.getElementById('root')!);
 
 if (import.meta.env.VITE_STATIC_DEMO === 'true') {
   // Versi GitHub Pages: API ditiru di peramban (lihat src/demo/mockApi.ts).
-  Promise.all([import('./demo/mockApi'), import('./demo/DemoBanner')]).then(([api, banner]) => {
+  import('./demo/mockApi').then((api) => {
     api.installMockApi();
-    const DemoBanner = banner.default;
-    root.render(
-      <>
-        <DemoBanner />
-        <App />
-      </>
-    );
+    root.render(<App />);
   });
 } else {
   root.render(<App />);

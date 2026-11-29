@@ -85,7 +85,7 @@ export const ComplaintStats: React.FC<{ refreshKey?: number }> = ({ refreshKey }
           <h4 className="text-sm font-bold text-slate-800 mt-6 mb-2">Sebaran status</h4>
           <table className="w-full text-xs">
             <tbody>
-              {stats.byStatus.map((s) => (
+              {stats.byStatus.filter((s) => s.status !== 'referred').map((s) => (
                 <tr key={s.status} className="border-b border-slate-100 last:border-0">
                   <td className="py-1.5 text-slate-600">{s.label}</td>
                   <td className="py-1.5 text-right font-semibold tabular-nums text-slate-800">{s.count}</td>

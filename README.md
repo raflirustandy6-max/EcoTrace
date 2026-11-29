@@ -154,7 +154,7 @@ Versi ini memiliki dua advisori: GHSA-4r6h-8v6p-xvw6 (prototype pollution) dan G
 GitHub Pages hanya menyajikan berkas statis, sehingga server Express tidak ikut berjalan. Untuk itu tersedia build demo yang meniru seluruh endpoint `/api/*` langsung di peramban (`src/demo/mockApi.ts`).
 
 - Data proyek, pengaduan, dan riwayat aktivitas tersimpan di localStorage milik setiap pengunjung. Tidak ada data yang dikirim ke server mana pun.
-- Saat pertama dibuka sudah tersedia satu proyek contoh dan dua pengaduan contoh. Tombol Atur ulang data demo di pita atas mengembalikan data awal.
+- Saat pertama dibuka sudah tersedia satu proyek contoh dan dua pengaduan contoh. Untuk kembali ke data awal, hapus data situs di pengaturan peramban.
 - Tidak ada integrasi dengan instansi pemerintah dan tidak ada kredensial di frontend. Versi ini hanya untuk peragaan, bukan sistem pengaduan resmi.
 
 Cara menerbitkan:

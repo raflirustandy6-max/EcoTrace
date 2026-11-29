@@ -969,6 +969,12 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = ['Hutan & Gambut', 'Mangrov
 /** Gambar sampul bawaan (aset desain, bukan data) bila operator tidak memilih gambar. */
 export const DEFAULT_HERO_IMAGE = '/assets/aistudio/download__2__da9190be.jpg';
 
+/** Menyesuaikan alamat aset dengan base path situs (mis. /EcoTrace/ di GitHub Pages). */
+export function assetUrl(path: string): string {
+  const base = (typeof import.meta !== 'undefined' && (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL) || '/';
+  return path.startsWith('/') ? base.replace(/\/$/, '') + path : path;
+}
+
 /** Teks pengganti untuk isian yang belum diisi operator. */
 export const NOT_FILLED = 'Belum diisi';
 
