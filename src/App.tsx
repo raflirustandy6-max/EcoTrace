@@ -6,16 +6,25 @@
 import React, { useState, useEffect } from 'react';
 import { LoginScreen } from './components/LoginScreen';
 import { OperasionalScreen } from './components/OperasionalScreen';
+import { OperatorLoginScreen } from './components/OperatorLoginScreen';
 import { OpenPublikScreen } from './components/OpenPublikScreen';
 import { ComplaintAdminScreen } from './components/complaints/ComplaintAdminScreen';
 import { CarbonProject, createEmptyProject, isPublished } from './utils/carbonCalc';
 import { fetchProjects, saveProject, deleteProject, loadLocalDraft, saveLocalDraft } from './utils/projectsApi';
 
 type AppMode = 'login' | 'operasional' | 'publik' | 'pengaduan-admin';
+const OPERATOR_SESSION_KEY = 'kk_operator_session';
 
 export default function App() {
   const [mode, setMode] = useState<AppMode>('login');
   const [operatorName, setOperatorName] = useState<string>('Teknisi Verifikasi');
+  // Sesi masuk Panel Operator (demo, hanya di peramban). Hilang saat tab ditutup atau operator keluar.
+  const [operatorAuthed, setOperatorAuthed] = useState<boolean>(() => sessionStorage.getItem(OPERATOR_SESSION_KEY) === '1');
+  const operatorLogout = () => {
+    sessionStorage.removeItem(OPERATOR_SESSION_KEY);
+    setOperatorAuthed(false);
+    setMode('login');
+  };
   // Portal mulai kosong. Data proyek dimuat dari server (data/projects.json) dan hanya berisi isian operator.
   const [projects, setProjects] = useState<CarbonProject[]>([]);
   const [projectsStatus, setProjectsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -123,6 +132,19 @@ export default function App() {
     return <ComplaintAdminScreen onExit={() => setMode('login')} />;
   }
 
+  if (mode === 'operasional' && !operatorAuthed) {
+    return (
+      <OperatorLoginScreen
+        onLogin={() => {
+          sessionStorage.setItem(OPERATOR_SESSION_KEY, '1');
+          setOperatorAuthed(true);
+          window.scrollTo({ top: 0 });
+        }}
+        onExit={() => setMode('login')}
+      />
+    );
+  }
+
   if (mode === 'operasional' && previewProject) {
     return (
       <div>
@@ -169,7 +191,7 @@ export default function App() {
         onNewDraft={() => setDraftProject(createEmptyProject())}
         onSelectProjectToEdit={handleSelectProjectToEdit}
         onSwitchToOpenPublik={handleSwitchToOpenPublikFromOperasional}
-        onLogout={() => setMode('login')}
+        onLogout={operatorLogout}
       />
     );
   }

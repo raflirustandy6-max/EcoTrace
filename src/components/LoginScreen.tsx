@@ -46,7 +46,7 @@ const ROLE_OPTIONS: RoleOption[] = [
   {
     id: 'pengaduan',
     title: 'Panel Pengawasan',
-    defaultUsername: 'Petugas Pengaduan',
+    defaultUsername: 'Pengelola Laporan',
     ctaLabel: 'Masuk ke Panel Pengawasan',
   },
 ];
@@ -87,7 +87,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
   return (
     <div className="min-h-screen w-full bg-slate-50 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      {/* Kiri: pengantar — apa itu EcoTrace dan mengapa dibuat */}
+      {/* Kiri: pengantar — apa itu KarbonKita dan mengapa dibuat */}
       <section className="relative overflow-hidden text-white" aria-labelledby="login-intro-title">
         <img
           src={`${import.meta.env.BASE_URL}assets/aistudio/download__2__da9190be.jpg`}
@@ -107,7 +107,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               Portal Keterbukaan Proyek Karbon untuk Warga
             </h1>
             <p className="mt-4 text-base leading-relaxed text-emerald-50/90">
-              EcoTrace adalah portal transparansi yang membuka informasi proyek karbon hutan dan energi bersih kepada
+              KarbonKita adalah portal transparansi yang membuka informasi proyek karbon hutan dan energi bersih kepada
               publik. Melalui portal ini, siapa pun dapat mengetahui pemilik manfaat proyek, nilai penjualan karbon, serta
               memastikan masyarakat sekitar menerima bagi hasil yang menjadi haknya.
             </p>
@@ -132,7 +132,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <main className="flex items-start lg:items-center justify-center px-4 py-8 sm:px-8 lg:py-12">
         <form onSubmit={handleSubmit} className="w-full max-w-[480px]" aria-labelledby="login-choose-title">
           <h2 id="login-choose-title" className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Selamat Datang di EcoTrace
+            Selamat Datang di KarbonKita
           </h2>
           <p className="mt-1 text-sm text-slate-600">Pilih jenis akses Anda</p>
 

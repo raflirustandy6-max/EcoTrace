@@ -435,7 +435,7 @@ export const ComplaintForm: React.FC<{
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 space-y-2 leading-relaxed">
             <p><strong>Data apa yang kami proses?</strong> Informasi proyek, isi laporan, berkas bukti, serta nama dan kontak Anda (kecuali anonim).</p>
             <p><strong>Untuk apa?</strong> Hanya untuk menelaah, menindaklanjuti, dan menyusun statistik agregat tanpa identitas.</p>
-            <p><strong>Siapa yang dapat melihat?</strong> Identitas, kontak, kronologi, dan bukti hanya dapat diakses Complaint Officer dan Regulator/Auditor berwenang. Komite manfaat proyek hanya melihat status dan tindakan korektif. Publik hanya melihat statistik agregat.</p>
+            <p><strong>Siapa yang dapat melihat?</strong> Identitas, kontak, kronologi, dan bukti hanya dapat diakses Pengelola Laporan dan Pengawas Proyek. Perwakilan Warga / Desa hanya melihat status dan tindakan korektif. Publik hanya melihat statistik agregat.</p>
             <p><strong>Hak Anda</strong> sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: meminta informasi, akses, perbaikan, dan penghapusan data, serta menarik persetujuan, dengan menghubungi pengelola portal dan menyebutkan nomor tiket. Penarikan persetujuan dapat menghentikan penanganan.</p>
             <p><strong>Penyimpanan:</strong> data disimpan terenkripsi selama penanganan dan masa retensi yang ditetapkan pengelola, lalu dihapus atau dianonimkan.</p>
           </div>

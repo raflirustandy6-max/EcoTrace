@@ -29,7 +29,7 @@ Aplikasi kini berjalan sebagai **full-stack** (Express + Vite) agar pengaduan te
 > akun demo, dan notifikasi simulasi belum layak untuk menerima pengaduan masyarakat sesungguhnya, dan portal ini
 > belum terintegrasi dengan sistem KLH/BPLH, OJK, maupun instansi lain.
 
-Identitas: **Carbon Integrity Portal** (identitas utama), dengan **EcoTrace** sebagai nama aplikasi.
+Identitas: **Carbon Integrity Portal** (identitas utama), dengan **KarbonKita** sebagai nama aplikasi.
 
 ```bash
 npm install --legacy-peer-deps   # .npmrc sudah menyetel legacy-peer-deps=true, jadi `npm install` biasa juga jalan

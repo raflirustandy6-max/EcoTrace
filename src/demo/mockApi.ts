@@ -45,9 +45,9 @@ interface Claims {
 }
 
 const DEMO_ROLES: { username: string; name: string; role: Role; label: string; projectIds?: string[] }[] = [
-  { username: 'petugas', name: 'Petugas Pengaduan (Demo)', role: 'officer', label: 'Petugas Pengaduan' },
-  { username: 'komite', name: 'Komite Manfaat Proyek (Demo)', role: 'committee', label: 'Komite Manfaat Proyek', projectIds: ['*'] },
-  { username: 'regulator', name: 'Regulator/Auditor (Demo)', role: 'regulator', label: 'Regulator / Auditor' },
+  { username: 'petugas', name: 'Pengelola Laporan (Demo)', role: 'officer', label: 'Pengelola Laporan' },
+  { username: 'komite', name: 'Perwakilan Warga / Desa (Demo)', role: 'committee', label: 'Perwakilan Warga / Desa', projectIds: ['*'] },
+  { username: 'regulator', name: 'Pengawas Proyek (Demo)', role: 'regulator', label: 'Pengawas Proyek' },
 ];
 
 interface Evidence {

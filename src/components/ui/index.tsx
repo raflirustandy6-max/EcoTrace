@@ -1,5 +1,5 @@
 /**
- * Komponen dasar design system EcoTrace.
+ * Komponen dasar design system KarbonKita.
  * Dipakai lintas modul agar kartu, judul bagian, badge, dan penjelasan istilah
  * tampil seragam. Tidak memuat logika bisnis.
  */

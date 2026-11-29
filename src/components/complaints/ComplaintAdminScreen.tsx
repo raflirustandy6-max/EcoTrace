@@ -5,7 +5,6 @@ import { IconButton } from '../ui';
 import {
   COMPLAINT_CATEGORIES,
   PRIORITIES,
-  ROLES,
   can,
   categoryLabel,
   isAllowedTransition,
@@ -15,7 +14,7 @@ import {
   type RoleId,
 } from '../../../shared/complaints';
 import { ApiError, apiDownload, apiForm, apiGet, apiSend, formatBytes, formatDateTimeID } from './api';
-import { Field, PRIORITY_COLORS, StatusBadge, StatusStepper, VISIBLE_STATUSES, btnPrimary, btnSecondary, cardCls, inputCls } from './ui';
+import { Field, PRIORITY_COLORS, ROLE_DISPLAY, StatusBadge, StatusStepper, VISIBLE_STATUSES, actorLabel, btnPrimary, PasswordInput, btnSecondary, cardCls, inputCls, loginCardCls } from './ui';
 
 interface StaffUser {
   sub: string;
@@ -72,7 +71,7 @@ export const ComplaintAdminScreen: React.FC<{ onExit: () => void }> = ({ onExit 
                 <span
                   tabIndex={0}
                   role="img"
-                  aria-label={`Masuk sebagai ${user.name}, ${ROLES.find((r) => r.id === user.role)?.label ?? user.role}`}
+                  aria-label={`Masuk sebagai ${ROLE_DISPLAY[user.role]?.label ?? user.name}`}
                   className="w-10 h-10 rounded-xl flex items-center justify-center bg-brand-50 text-brand-800 border border-brand-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                 >
                   <UserRound className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -96,7 +95,7 @@ export const ComplaintAdminScreen: React.FC<{ onExit: () => void }> = ({ onExit 
           </div>
         </div>
       </header>
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8">
+      <main className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 ${!token || !user ? 'flex flex-col' : ''}`}>
         {!token || !user ? (
           <StaffLogin
             onLogin={(t, u) => {
@@ -132,9 +131,9 @@ const StaffLogin: React.FC<{ onLogin: (token: string, user: StaffUser) => void }
   }, []);
   const isDemo = demoRoles.length > 0;
   return (
-    <div className="max-w-md mx-auto space-y-4">
+    <div className="w-full max-w-md mx-auto my-auto sm:my-0 space-y-4">
       <form
-        className={`${cardCls} p-6 sm:p-8 space-y-4`}
+        className={`${loginCardCls} p-6 sm:p-8 space-y-4`}
         onSubmit={async (e) => {
           e.preventDefault();
           setError(null);
@@ -179,7 +178,7 @@ const StaffLogin: React.FC<{ onLogin: (token: string, user: StaffUser) => void }
           </Field>
         )}
         <Field id="staff-pass" label="Kata sandi" required>
-          <input id="staff-pass" type="password" className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={isDemo ? 'off' : 'current-password'} />
+          <PasswordInput id="staff-pass" value={password} onChange={setPassword} placeholder={isDemo ? 'demo123' : undefined} autoComplete={isDemo ? 'off' : 'current-password'} />
         </Field>
         {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
         <button type="submit" disabled={busy} className={`${btnPrimary} w-full disabled:opacity-60`}>
@@ -232,6 +231,9 @@ const StaffWorkspace: React.FC<{ token: string; user: StaffUser; onUnauthorized:
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold text-brand-900">Dasbor Pengaduan</h1>
+          {ROLE_DISPLAY[user.role] && (
+            <span className="mt-1.5 inline-block rounded-full border border-brand-500 bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">{ROLE_DISPLAY[user.role].label}</span>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={view === 'list' ? btnPrimary : btnSecondary} onClick={() => setView('list')}>
@@ -251,7 +253,7 @@ const StaffWorkspace: React.FC<{ token: string; user: StaffUser; onUnauthorized:
       </div>
       {user.role === 'committee' && (
         <p className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-800">
-          Sebagai Komite Manfaat, Anda hanya melihat pengaduan untuk proyek Anda, tanpa identitas pelapor, kronologi, atau bukti. Anda dapat menambahkan catatan komite.
+          Sebagai Perwakilan Warga / Desa, Anda hanya melihat pengaduan untuk proyek Anda, tanpa identitas pelapor, kronologi, atau bukti. Anda dapat menambahkan catatan perwakilan warga.
         </p>
       )}
       {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
@@ -520,7 +522,7 @@ const ComplaintDetail: React.FC<{ id: string; token: string; user: StaffUser; on
               {d.notes.map((n: any) => (
                 <li key={n.id} className="rounded-xl border border-slate-200 px-3 py-2">
                   <div className="text-xs text-slate-500">
-                    {formatDateTimeID(n.at)} · {n.byName} · {n.type === 'finding' ? 'Hasil pemeriksaan' : n.type === 'committee' ? 'Catatan komite' : 'Tindak lanjut'} · {n.visibility === 'public' ? 'Publik' : 'Internal'}
+                    {formatDateTimeID(n.at)} · {n.byName} · {n.type === 'finding' ? 'Hasil pemeriksaan' : n.type === 'committee' ? 'Catatan perwakilan warga' : 'Tindak lanjut'} · {n.visibility === 'public' ? 'Publik' : 'Internal'}
                   </div>
                   <p className="text-sm whitespace-pre-wrap">{n.text}</p>
                 </li>
@@ -638,7 +640,7 @@ const ComplaintDetail: React.FC<{ id: string; token: string; user: StaffUser; on
               <ul className="space-y-1.5 max-h-72 overflow-auto text-xs">
                 {audit.map((a) => (
                   <li key={a.seq} className="border-b border-slate-100 pb-1">
-                    <span className="font-mono text-slate-400">#{a.seq}</span> {formatDateTimeID(a.at)} · <strong>{a.action}</strong> · {a.actor} ({a.role})
+                    <span className="font-mono text-slate-400">#{a.seq}</span> {formatDateTimeID(a.at)} · <strong>{AUDIT_ACTION_LABELS[a.action] ?? a.action}</strong> · {actorLabel(a.actor, a.role)}
                   </li>
                 ))}
               </ul>
@@ -812,7 +814,7 @@ const AuditLogView: React.FC<{ token: string; onError: (e: unknown) => void }> =
               <tr key={a.seq} className="border-t border-slate-100">
                 <td className="py-1.5 font-mono">{a.seq}</td>
                 <td className="py-1.5">{formatDateTimeID(a.at)}</td>
-                <td className="py-1.5">{a.actor} ({a.role})</td>
+                <td className="py-1.5">{actorLabel(a.actor, a.role)}</td>
                 <td className="py-1.5 font-semibold">{AUDIT_ACTION_LABELS[a.action] ?? a.action}</td>
                 <td className="py-1.5 font-mono">{a.ticket || a.detail?.projectId || '—'}</td>
                 <td className="py-1.5 font-mono text-slate-400">{a.hash.slice(0, 10)}…</td>

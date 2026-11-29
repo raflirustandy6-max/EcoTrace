@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Circle, Clock, ExternalLink, Info } from 'lucide-react';
+import { CheckCircle2, Circle, Clock, ExternalLink, Info, Lock } from 'lucide-react';
 import { COMPLAINT_STATUSES, statusInfo, type ComplaintStatusId } from '../../../shared/complaints';
 
 export const inputCls =
@@ -61,6 +61,23 @@ export const PRIORITY_COLORS: Record<string, string> = {
   critical: 'bg-rose-100 text-rose-700',
 };
 
+/** Nama dan keterangan peran yang tampil di layar. Hak akses tetap mengikuti PERMISSIONS. */
+export const ROLE_DISPLAY: Record<string, { label: string; desc: string }> = {
+  officer: { label: 'Pengelola Laporan', desc: 'Menerima, memeriksa, dan menindaklanjuti laporan warga' },
+  committee: { label: 'Perwakilan Warga / Desa', desc: 'Memantau perkembangan laporan tanpa melihat identitas pelapor' },
+  regulator: { label: 'Pengawas Proyek', desc: 'Memeriksa laporan dan menetapkan status kelayakan proyek' },
+};
+const DEMO_USERNAME_ROLE: Record<string, string> = { petugas: 'officer', komite: 'committee', regulator: 'regulator' };
+export const roleDisplayByUsername = (username: string) => ROLE_DISPLAY[DEMO_USERNAME_ROLE[username]];
+
+/** Label pelaku pada riwayat aktivitas. */
+export function actorLabel(actor: string, role: string): string {
+  if (ROLE_DISPLAY[role]) return ROLE_DISPLAY[role].label;
+  if (actor === 'reporter' || role === 'public') return 'Pelapor';
+  if (actor === 'system' || role === 'system') return 'Sistem';
+  return actor;
+}
+
 /** Status yang ditampilkan. Tahap rujukan ke instansi tidak dipakai pada portal ini. */
 export const VISIBLE_STATUSES = COMPLAINT_STATUSES.filter((s) => s.id !== 'referred');
 
@@ -112,3 +129,40 @@ export const StatusStepper: React.FC<{
 };
 
 
+
+/** Kolom kata sandi dengan ikon gembok dan tombol "Lihat"/"Sembunyikan". */
+export const PasswordInput: React.FC<{
+  id: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  autoComplete?: string;
+}> = ({ id, value, onChange, placeholder, autoComplete }) => {
+  const [show, setShow] = React.useState(false);
+  return (
+    <div className="relative">
+      <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
+      <input
+        id={id}
+        type={show ? 'text' : 'password'}
+        className={`${inputCls} pl-10 pr-24`}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+      />
+      <button
+        type="button"
+        onClick={() => setShow((s) => !s)}
+        aria-controls={id}
+        aria-pressed={show}
+        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:text-brand-800 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+      >
+        {show ? 'Sembunyikan' : 'Lihat'}
+      </button>
+    </div>
+  );
+};
+
+/** Kotak halaman masuk: bingkai hijau tegas agar mudah terlihat di latar abu-abu. */
+export const loginCardCls = 'rounded-2xl border-2 border-brand-600 bg-white shadow-[0_8px_24px_-12px_rgba(20,108,56,0.35)]';

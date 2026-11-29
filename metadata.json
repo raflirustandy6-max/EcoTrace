@@ -1,5 +1,5 @@
 {
-  "name": "Carbon Integrity Portal (EcoTrace)",
+  "name": "KarbonKita",
   "description": "Portal keterbukaan pemilik manfaat dan bagi hasil karbon yang ramah warga dalam Bahasa Indonesia.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

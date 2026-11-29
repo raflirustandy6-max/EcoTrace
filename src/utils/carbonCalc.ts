@@ -433,7 +433,7 @@ export function generateWhatsAppShareText(project: CarbonProject): string {
     `🛡️ *Status Integritas:* ${statusBadge}`,
     ``,
     `_Ringkasan 30 Detik:_ "${project.newsSummary30s}"`,
-    `Mari kawal bersama penggunaan dana karbon desa kita di Portal EcoTrace!`,
+    `Mari kawal bersama penggunaan dana karbon desa kita di Portal KarbonKita!`,
   ].join('\n');
 }
 

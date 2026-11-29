@@ -83,7 +83,7 @@ const CITIZEN_FAQ_LIST: CitizenFaqItem[] = [
     id: 'faq-2',
     question: 'Bagaimana cara warga mengecek apakah klaim karbon perusahaan itu benar (Anti-Greenwashing)?',
     answer:
-      'Pada grafik "Klaim Perusahaan vs. Hasil Verifikasi Lapangan" di portal EcoTrace, warga dapat membandingkan langsung angka ton CO2e yang diklaim perusahaan (batang hijau toska) dengan hasil pemeriksaan auditor independen (batang biru). Jika selisihnya jauh lebih rendah, proyek tersebut akan diberi penanda pengawasan agar masyarakat waspada terhadap potensi greenwashing.',
+      'Pada grafik "Klaim Perusahaan vs. Hasil Verifikasi Lapangan" di portal KarbonKita, warga dapat membandingkan langsung angka ton CO2e yang diklaim perusahaan (batang hijau toska) dengan hasil pemeriksaan auditor independen (batang biru). Jika selisihnya jauh lebih rendah, proyek tersebut akan diberi penanda pengawasan agar masyarakat waspada terhadap potensi greenwashing.',
   },
   {
     id: 'faq-3',
@@ -422,7 +422,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
             type="button"
             onClick={navItems[0].onClick}
             className="flex items-center rounded-xl py-1 cursor-pointer shrink-0"
-            aria-label="EcoTrace, kembali ke beranda"
+            aria-label="KarbonKita, kembali ke beranda"
           >
             <BrandLogo size="lg" />
           </button>
@@ -583,7 +583,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
         /* BERANDA PUBLIK: hero penjelas → filter → KPI → grafik → daftar proyek */
         /* ===================================================================== */
         <main id="konten-utama" className="relative z-10 flex-1 w-full">
-          {/* Hero: apa itu EcoTrace + cara membaca */}
+          {/* Hero: apa itu KarbonKita + cara membaca */}
           <section className="bg-brand-50/70 border-b border-brand-100" aria-labelledby="hero-title">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
               <div>
@@ -595,7 +595,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                   Portal Keterbukaan Karbon dan Hutan Warga
                 </h1>
                 <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-                  Proyek karbon menjual hasil menjaga hutan dan energi bersih kepada perusahaan. EcoTrace menyajikan data proyek
+                  Proyek karbon menjual hasil menjaga hutan dan energi bersih kepada perusahaan. KarbonKita menyajikan data proyek
                   tersebut secara sederhana, mulai dari pemilik proyek, nilai penjualan, bagian untuk warga, hingga hasil
                   verifikasi atas klaimnya.
                 </p>
@@ -619,13 +619,13 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
               </div>
 
               <Card className="!p-5 sm:!p-6">
-                <h2 className="text-lg font-extrabold text-slate-900">Cara membaca portal ini</h2>
+                <h2 className="text-lg font-extrabold text-slate-900">Cara memakai portal ini</h2>
                 <ol className="mt-4 space-y-4">
                   {[
-                    { t: 'Lihat ringkasan angka', d: 'Berapa uang yang sudah sampai ke desa dan berapa bagian warga.' },
-                    { t: 'Pilih satu proyek', d: 'Buka detail proyek untuk melihat ringkasan di desa Anda.' },
-                    { t: 'Periksa 8 modul integritas', d: 'Dari pemilik, dokumen, verifikasi, unit karbon, transaksi, skor integritas, sampai bagi hasil.' },
-                    { t: 'Laporkan bila ada kejanggalan', d: 'Kirim pengaduan dengan identitas yang tetap dilindungi.' },
+                    { t: 'Lihat uang untuk desa', d: 'Angka di bawah menunjukkan uang hasil jual karbon yang sudah sampai ke desa.' },
+                    { t: 'Cari proyek di desa Anda', d: 'Pilih nama proyeknya, lalu tekan tombol Lihat detail.' },
+                    { t: 'Cek isi proyeknya', d: 'Lihat siapa pemiliknya, berapa hasil penjualannya, dan berapa bagian untuk warga.' },
+                    { t: 'Lapor bila ada yang janggal', d: 'Misalnya uang belum sampai ke desa. Nama Anda bisa dirahasiakan.' },
                   ].map((s, i) => (
                     <li key={s.t} className="flex gap-3">
                       <span className="w-7 h-7 rounded-full bg-brand-700 text-white text-sm font-bold flex items-center justify-center shrink-0">
@@ -1358,7 +1358,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
 
                 {/* Navigasi modul */}
                 <nav
-                  aria-label="Navigasi modul proyek"
+                  aria-label="Navigasi bagian proyek"
                   className="sticky top-[var(--publik-header-h,0px)] z-30 bg-white/95 backdrop-blur border-b border-slate-200"
                 >
                   <div className="max-w-7xl mx-auto px-4 sm:px-8 overflow-x-auto [scrollbar-width:none]">
@@ -1792,7 +1792,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
             <div className="font-bold text-white">Kontak (contoh prototype)</div>
             <div className="flex items-start gap-3">
               <Mail className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />
-              <span className="break-all">pengaduan.warga@ecotrace-karbon.id</span>
+              <span className="break-all">pengaduan.warga@karbonkita.id</span>
             </div>
             <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />

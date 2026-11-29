@@ -436,7 +436,7 @@ export function buildComplaintSummaryText(args: {
     involvesOfficial: input.involvesOfficial,
   });
   const lines = [
-    'RINGKASAN PENGADUAN — Carbon Integrity Portal (EcoTrace)',
+    'RINGKASAN PENGADUAN — KarbonKita',
     'CATATAN: Laporan ini tercatat di portal. Laporan ini BELUM otomatis menjadi pengaduan resmi di KLH/BPLH atau instansi lain.',
     '',
     `Nomor tiket portal : ${ticket}`,
