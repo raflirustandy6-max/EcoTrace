@@ -91,3 +91,49 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* =====================================================================
+   Animasi KarbonKita — halus dan singkat. Mati otomatis bila perangkat
+   diatur "kurangi gerakan" (prefers-reduced-motion).
+   ===================================================================== */
+.kk-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--kk-delay, 0ms);
+}
+.kk-reveal.kk-in {
+  opacity: 1;
+  transform: none;
+}
+@keyframes kk-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.kk-fade-up { animation: kk-fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes kk-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.kk-pop { animation: kk-pop 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes kk-step-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+.kk-step-in { animation: kk-step-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes kk-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.kk-kenburns { animation: kk-kenburns 22s ease-in-out infinite alternate; transform-origin: center; }
+/* Tombol utama sedikit terangkat saat diarahkan kursor */
+button[class*='bg-brand-7'], a[class*='bg-brand-7'] {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+button[class*='bg-brand-7']:not(:disabled):hover, a[class*='bg-brand-7']:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(20, 108, 56, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kk-reveal, .kk-fade-up, .kk-pop, .kk-step-in, .kk-kenburns { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+}

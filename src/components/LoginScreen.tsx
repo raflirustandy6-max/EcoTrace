@@ -93,7 +93,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           src={`${import.meta.env.BASE_URL}assets/aistudio/download__2__da9190be.jpg`}
           alt=""
           referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="kk-kenburns absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Lapisan hijau tipis agar foto tetap terlihat; sedikit lebih gelap di bawah supaya teks tetap terbaca. */}
         <div className="absolute inset-0 bg-gradient-to-b from-brand-950/55 via-brand-950/35 to-brand-950/60" aria-hidden="true" />
@@ -104,18 +104,18 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           </div>
 
           <div className="mt-8 lg:my-auto lg:py-28 max-w-xl">
-            <h1 id="login-intro-title" className="[text-shadow:0_2px_12px_rgba(0,0,0,0.45)] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            <h1 id="login-intro-title" style={{ animationDelay: '100ms' }} className="kk-fade-up [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               Portal Keterbukaan Proyek Karbon untuk Warga
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">
+            <p style={{ animationDelay: '250ms' }} className="kk-fade-up mt-4 text-base leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">
               KarbonKita adalah portal transparansi yang membuka informasi proyek karbon hutan dan energi bersih kepada
               publik. Melalui portal ini, siapa pun dapat mengetahui pemilik manfaat proyek, nilai penjualan karbon, serta
               memastikan masyarakat sekitar menerima bagi hasil yang menjadi haknya.
             </p>
 
             <ul className="mt-7 grid auto-rows-fr gap-3 sm:grid-cols-2">
-              {WHAT_YOU_SEE.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-3 rounded-xl bg-brand-950/45 backdrop-blur-sm border border-white/15 p-3.5">
+              {WHAT_YOU_SEE.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} style={{ animationDelay: `${400 + i * 90}ms` }} className="kk-fade-up flex gap-3 rounded-xl bg-brand-950/45 backdrop-blur-sm border border-white/15 p-3.5">
                   <Icon className="w-5 h-5 shrink-0 text-emerald-300 mt-0.5" aria-hidden="true" />
                   <div>
                     <div className="text-sm font-bold">{title}</div>
@@ -131,7 +131,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
       {/* Kanan: pilihan cara masuk */}
       <main className="flex items-start lg:items-center justify-center px-4 py-8 sm:px-8 lg:py-12">
-        <form onSubmit={handleSubmit} className="w-full max-w-[480px]" aria-labelledby="login-choose-title">
+        <form onSubmit={handleSubmit} className="kk-fade-up w-full max-w-[480px]" style={{ animationDelay: '200ms' }} aria-labelledby="login-choose-title">
           <h2 id="login-choose-title" className="text-2xl font-extrabold tracking-tight text-slate-900">
             Selamat Datang di KarbonKita
           </h2>

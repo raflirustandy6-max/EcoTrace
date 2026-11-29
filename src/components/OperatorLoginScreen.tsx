@@ -50,8 +50,8 @@ export const OperatorLoginScreen: React.FC<Props> = ({ onLogin, onExit }) => {
         </div>
       </header>
       <main className="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-8 py-8">
-        {/* Di ponsel kotak masuk berada di tengah layar; di layar lebar tetap di atas. */}
-        <div className="w-full max-w-md mx-auto my-auto sm:my-0">
+        {/* Kotak masuk berada di tengah layar, di ponsel maupun laptop. */}
+        <div className="w-full max-w-md mx-auto my-auto">
           <form className={`${loginCardCls} p-6 sm:p-8 space-y-4`} onSubmit={submit} noValidate aria-labelledby="op-login-title">
             <div>
               <h1 id="op-login-title" className="flex items-center gap-2 text-lg font-bold">

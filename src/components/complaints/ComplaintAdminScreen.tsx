@@ -132,7 +132,7 @@ const StaffLogin: React.FC<{ onLogin: (token: string, user: StaffUser) => void }
   }, []);
   const isDemo = demoRoles.length > 0;
   return (
-    <div className="w-full max-w-md mx-auto my-auto sm:my-0 space-y-4">
+    <div className="w-full max-w-md mx-auto my-auto space-y-4">
       <form
         className={`${loginCardCls} p-6 sm:p-8 space-y-4`}
         onSubmit={async (e) => {

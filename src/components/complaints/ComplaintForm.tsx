@@ -207,7 +207,7 @@ export const ComplaintForm: React.FC<{
       </div>
 
       {step === 0 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Informasi proyek</h3>
           {projects.length > 0 && (
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Cara mengisi proyek">
@@ -268,7 +268,7 @@ export const ComplaintForm: React.FC<{
       )}
 
       {step === 1 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Kategori pengaduan</h3>
           <fieldset>
             <legend className="text-xs text-slate-500 mb-3">Pilih satu kategori yang paling sesuai. Petugas dapat menyesuaikannya saat telaah.</legend>
@@ -313,7 +313,7 @@ export const ComplaintForm: React.FC<{
       )}
 
       {step === 2 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Detail kejadian</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field id="incident-date" label="Waktu kejadian" required error={err('incident.date')} hint="Perkiraan tanggal jika tidak tahu pasti.">
@@ -339,7 +339,7 @@ export const ComplaintForm: React.FC<{
       )}
 
       {step === 3 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Bukti pendukung</h3>
           <p className="text-xs text-slate-500">
             Opsional, tetapi sangat membantu penelaahan. Format: JPG, PNG, WEBP, PDF, MP4. Maksimal {EVIDENCE_RULES.maxFiles} berkas, {formatBytes(EVIDENCE_RULES.maxFileBytes)} per berkas (video {formatBytes(EVIDENCE_RULES.maxVideoBytes)}).
@@ -387,7 +387,7 @@ export const ComplaintForm: React.FC<{
       )}
 
       {step === 4 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Identitas pelapor</h3>
           <fieldset className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <legend className="sr-only">Pilihan identitas</legend>
@@ -430,7 +430,7 @@ export const ComplaintForm: React.FC<{
       )}
 
       {step === 5 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Persetujuan dan pemberitahuan pemrosesan data</h3>
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 space-y-2 leading-relaxed">
             <p><strong>Data apa yang kami proses?</strong> Informasi proyek, isi laporan, berkas bukti, serta nama dan kontak Anda (kecuali anonim).</p>
@@ -459,7 +459,7 @@ export const ComplaintForm: React.FC<{
       )}
 
       {step === 6 && (
-        <div className="space-y-4">
+        <div className="space-y-4 kk-step-in">
           <h3 className="text-lg font-bold text-slate-800">Tinjau laporan Anda</h3>
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
             {(

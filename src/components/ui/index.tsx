@@ -74,6 +74,42 @@ export const CARD_TONES: Record<CardTone, { card: string; label: string; value: 
   rose: { card: 'bg-rose-50 border-rose-300', label: 'text-rose-800', value: 'text-rose-900' },
 };
 
+/* ------------------------------------------------------------ CountUp */
+/** Angka berhitung naik dari 0 saat pertama terlihat. Format Indonesia (titik ribuan, koma desimal) dipertahankan. */
+export const CountUp: React.FC<{ value: string; duration?: number }> = ({ value, duration = 1100 }) => {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = React.useState(value);
+  React.useEffect(() => {
+    const m = /\d[\d.]*(,\d+)?/.exec(value);
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!m || reduce) { setShown(value); return; }
+    const raw = m[0];
+    const decimals = m[1] ? m[1].length - 1 : 0;
+    const target = Number(raw.replace(/\./g, '').replace(',', '.'));
+    const fmt = (n: number) => n.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const render = (n: number) => value.slice(0, m.index) + fmt(n) + value.slice(m.index + raw.length);
+    let raf = 0;
+    const start = () => {
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / duration);
+        const eased = 1 - Math.pow(1 - k, 3);
+        setShown(render(target * eased));
+        if (k < 1) raf = requestAnimationFrame(tick);
+        else setShown(value);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    setShown(render(0));
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) { start(); return () => cancelAnimationFrame(raf); }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { threshold: 0.3 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value, duration]);
+  return <span ref={ref}>{shown}</span>;
+};
+
 /* ------------------------------------------------------------ StatTile */
 export const StatTile: React.FC<{
   label: React.ReactNode;
@@ -99,7 +135,7 @@ export const StatTile: React.FC<{
       <div className={`text-sm font-semibold ${labelCls}`}>{label}</div>
       <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
         <span className={`text-3xl font-extrabold tracking-tight tabular-nums ${tone === 'highlight' ? 'text-white' : 'text-slate-900'}`}>
-          {value}
+          {typeof value === 'string' || typeof value === 'number' ? <CountUp value={String(value)} /> : value}
         </span>
         {unit && <span className={`text-sm font-semibold ${sub}`}>{unit}</span>}
       </div>

@@ -196,7 +196,7 @@ export const ProjectWizard: React.FC<ProjectWizardProps> = ({
       </nav>
 
       {/* Isi tahap */}
-      <section aria-labelledby="wizard-step-title" className="rounded-2xl border border-slate-200 bg-white shadow-sm animate-[fadeIn_.2s_ease-out]" key={step}>
+      <section aria-labelledby="wizard-step-title" className="rounded-2xl border border-slate-200 bg-white shadow-sm kk-step-in" key={step}>
         {/* Kepala kartu: ikon, judul, dan penjelasan tahap */}
         <div className="flex items-start gap-3.5 border-b border-slate-200 px-5 sm:px-7 py-5">
           <span className="w-10 h-10 shrink-0 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center" aria-hidden="true">

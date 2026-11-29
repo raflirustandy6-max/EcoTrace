@@ -49,7 +49,7 @@ import {
   orNotFilled,
   integrityLabel,
   type IntegrityStatus,
-  DEFAULT_HERO_IMAGE,
+  defaultHeroImage,
   assetUrl,
 } from '../utils/carbonCalc';
 
@@ -1393,7 +1393,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                       <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div>
                           <img
-                            src={assetUrl(selectedProject.heroImage || DEFAULT_HERO_IMAGE)}
+                            src={assetUrl(selectedProject.heroImage || defaultHeroImage(selectedProject.category))}
                             alt={`Kawasan ${selectedProject.projectName}`}
                             referrerPolicy="no-referrer"
                             className="w-full h-56 sm:h-64 object-cover rounded-2xl border border-slate-200"

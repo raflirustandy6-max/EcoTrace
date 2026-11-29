@@ -165,12 +165,12 @@ export const PasswordInput: React.FC<{
 };
 
 /** Kotak halaman masuk: bingkai hijau tegas agar mudah terlihat di latar abu-abu. */
-export const loginCardCls = 'rounded-2xl border-2 border-brand-600 bg-white shadow-[0_8px_24px_-12px_rgba(20,108,56,0.35)]';
+export const loginCardCls = 'kk-pop rounded-2xl border-2 border-brand-600 bg-white shadow-[0_8px_24px_-12px_rgba(20,108,56,0.35)]';
 
 /** Latar foto untuk halaman masuk, dengan lapisan hijau tipis agar foto tetap terlihat jelas. */
 export const LoginBackdrop: React.FC<{ image: string }> = ({ image }) => (
   <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <img src={`${import.meta.env.BASE_URL}${image}`} alt="" className="h-full w-full object-cover object-center" />
+    <img src={`${import.meta.env.BASE_URL}${image}`} alt="" className="kk-kenburns h-full w-full object-cover object-center" />
     <div className="absolute inset-0 bg-brand-950/25" />
   </div>
 );

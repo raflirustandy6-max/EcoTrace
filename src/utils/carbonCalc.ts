@@ -972,7 +972,14 @@ export function isLandBased(category: ProjectCategory | undefined): boolean {
 export const PROJECT_CATEGORIES: ProjectCategory[] = ['Hutan & Gambut', 'Mangrove & Pesisir', 'Energi Bersih'];
 
 /** Gambar sampul bawaan (aset desain, bukan data) bila operator tidak memilih gambar. */
-export const DEFAULT_HERO_IMAGE = '/assets/aistudio/download__2__da9190be.jpg';
+export const DEFAULT_HERO_IMAGE = '/assets/sektor/hutan-gambut.svg';
+
+/** Gambar bawaan sesuai sektor (ilustrasi buatan sendiri, bebas dipakai) bila operator tidak memilih gambar. */
+export function defaultHeroImage(category?: ProjectCategory | string): string {
+  if (category === 'Mangrove & Pesisir') return '/assets/sektor/mangrove-pesisir.svg';
+  if (category === 'Energi Bersih') return '/assets/sektor/energi-bersih.svg';
+  return DEFAULT_HERO_IMAGE;
+}
 
 /** Menyesuaikan alamat aset dengan base path situs (mis. /EcoTrace/ di GitHub Pages). */
 export function assetUrl(path: string): string {
