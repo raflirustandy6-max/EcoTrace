@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 
 export const inputCls =
-  'w-full rounded-lg bg-white border border-slate-200 px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 transition focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-rose-500 aria-[invalid=true]:bg-rose-50/40';
+  'w-full rounded-lg bg-white border border-slate-400 shadow-xs hover:border-slate-500 px-3.5 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 transition focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-rose-500 aria-[invalid=true]:bg-rose-50/40';
 
 /** Kata kunci yang ditonjolkan di keterangan isian (mis. contoh pengisian). */
 export const Ex: React.FC<{ children: React.ReactNode }> = ({ children }) => <strong className="font-semibold text-brand-700">{children}</strong>;

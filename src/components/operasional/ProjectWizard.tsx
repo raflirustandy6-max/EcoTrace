@@ -318,7 +318,7 @@ const ReviewStep: React.FC<{
     { step: 2, title: 'Lokasi', rows: [['Lokasi administrasi', orNotFilled(p.villageLocation)], ['Luas', `${formatNumberID(p.forestAreaHa)} ha`]] },
     { step: 3, title: 'Pemilik manfaat', rows: [['Nama', orNotFilled(p.beneficialOwnerName)], ['Kendali', `${p.controlPercentage}%`], ['Status integritas', integrityLabel(p.integrityStatus)]] },
     { step: 4, title: 'Benefit-sharing', rows: [['Nilai penjualan', formatRupiah(p.totalCarbonValueIDR, true)], ['Bagian masyarakat', `${p.shareCommunityPct}% · ${formatRupiah(b.communityIDR, true)}`], ['Total alokasi', `${b.totalPct}%`], ['Realisasi', `${p.disbursementProgressPct}%`]] },
-    { step: 5, title: 'Dokumentasi & verifikasi', rows: [['LVV', orNotFilled(p.vvbName)], ['Klaim / terverifikasi', `${formatNumberID(m.verification.claimedReductionTon)} / ${formatNumberID(m.verification.verifiedReductionTon)} tCO2e`], ['Tanggal verifikasi', formatDateID(p.verificationDate)], ['Dokumen terisi', `${docsFilled} dari 5`]] },
+    { step: 5, title: 'Dokumentasi & verifikasi', rows: [['LVV', orNotFilled(p.vvbName)], ['Klaim / terverifikasi', `${formatNumberID(m.verification.claimedReductionTon)} / ${formatNumberID(m.verification.verifiedReductionTon)} ton karbon`], ['Tanggal verifikasi', formatDateID(p.verificationDate)], ['Dokumen terisi', `${docsFilled} dari 5`]] },
     { step: 6, title: 'Unit karbon & transaksi', rows: [['Issued', formatNumberID(m.unitTracking.issuedUnits)], ['Transferred / retired', `${formatNumberID(m.unitTracking.transferredUnits)} / ${formatNumberID(m.unitTracking.retiredUnits)}`], ['Transaksi', `${m.transactions.length} catatan`], ['Neraca', m.unitTracking.isConsistent ? 'Konsisten' : 'Tidak konsisten']] },
   ];
   return (

@@ -23,6 +23,7 @@ import {
 import {
   CarbonProject,
   REGISTRATION_STAGES,
+  registrationStageLabel,
   resolveProjectIntegrityModules,
   formatRupiah,
   formatNumberID,
@@ -161,7 +162,7 @@ export const VerificationModule: React.FC<{ modules: Mods }> = ({ modules: { ver
         <div className="rounded-xl border border-emerald-300 bg-emerald-50 shadow-sm p-4">
           <div className="text-xs font-bold uppercase tracking-wide text-emerald-800">Hasil verifikasi independen</div>
           <div className="mt-1 text-2xl font-extrabold text-emerald-900">
-            {formatNumberID(verification.verifiedReductionTon)} <span className="text-sm font-semibold">tCO2e</span>
+            {formatNumberID(verification.verifiedReductionTon)} <span className="text-sm font-semibold">ton karbon</span>
           </div>
           <p className="mt-1 text-[13px] text-slate-600">
             Disahkan <strong>{verification.verificationRatioPct}%</strong> dari klaim.
@@ -170,7 +171,7 @@ export const VerificationModule: React.FC<{ modules: Mods }> = ({ modules: { ver
         <div className={`rounded-xl border shadow-sm p-4 ${ok ? 'border-amber-300 bg-amber-50' : 'border-rose-300 bg-rose-50'}`}>
           <div className={`text-xs font-bold uppercase tracking-wide ${ok ? 'text-amber-800' : 'text-rose-800'}`}>Selisih</div>
           <div className={`mt-1 text-2xl font-extrabold ${ok ? 'text-amber-900' : 'text-rose-700'}`}>
-            −{formatNumberID(verification.discrepancyTon)} <span className="text-sm font-semibold">tCO2e</span>
+            −{formatNumberID(verification.discrepancyTon)} <span className="text-sm font-semibold">ton karbon</span>
           </div>
           <p className="mt-1 text-[13px] text-slate-600">
             {ok ? 'Selisih wajar konservatif' : 'Koreksi anti-overcrediting'}
@@ -178,7 +179,7 @@ export const VerificationModule: React.FC<{ modules: Mods }> = ({ modules: { ver
         </div>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-slate-700">
-        <strong>Cara membaca:</strong> semakin dekat hasil verifikasi dengan klaim, semakin dapat dipercaya laporan
+        <strong>Cara membaca:</strong> <em className="not-italic font-semibold">ton karbon</em> adalah banyaknya gas rumah kaca (penyebab pemanasan bumi) yang berhasil dicegah atau diserap proyek. Semakin dekat hasil verifikasi dengan klaim, semakin dapat dipercaya laporan
         perusahaan. Selisih besar dapat menjadi tanda <Term k="greenwashing" />.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -216,7 +217,7 @@ export const VerificationModule: React.FC<{ modules: Mods }> = ({ modules: { ver
                   {done ? <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /> : <Clock className="w-3.5 h-3.5" aria-hidden="true" />}
                   {done ? 'Selesai' : 'Menunggu'}
                 </span>
-                <span>{stage}</span>
+                <span>{registrationStageLabel(stage)}</span>
               </li>
             );
           })}
@@ -253,7 +254,7 @@ export const VerificationModule: React.FC<{ modules: Mods }> = ({ modules: { ver
         </dl>
       </Disclosure>
       <p className="mt-3 text-xs text-slate-500">
-        Hanya volume yang telah lolos verifikasi LVV ({formatNumberID(verification.verifiedReductionTon)} tCO2e) yang dapat
+        Hanya volume yang telah lolos verifikasi LVV ({formatNumberID(verification.verifiedReductionTon)} ton karbon) yang dapat
         diterbitkan menjadi unit karbon.
       </p>
     </Card>
@@ -303,7 +304,7 @@ export const UnitTrackingModule: React.FC<{ modules: Mods }> = ({ modules: { uni
           </div>
           <div className="text-[13px] text-slate-600">
             {u.issuedUnits > 0
-              ? `100% dari hasil verifikasi (${formatNumberID(verification.verifiedReductionTon)} tCO2e)`
+              ? `100% dari hasil verifikasi (${formatNumberID(verification.verifiedReductionTon)} ton karbon)`
               : 'Belum ada unit: hasil verifikasi belum diisi operator.'}
           </div>
         </div>
@@ -413,24 +414,6 @@ export const TransactionsModule: React.FC<{ modules: Mods; project: CarbonProjec
         }
       />
 
-      <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50 shadow-sm p-4">
-          <div className="text-sm font-semibold text-emerald-800">Total nilai penjualan</div>
-          <div className="mt-1 text-2xl font-extrabold text-emerald-900">{formatRupiah(totalVal, true)}</div>
-          <div className="text-xs text-slate-600">{formatRupiah(totalVal)}</div>
-        </div>
-        <div className="rounded-xl border border-sky-300 bg-sky-50 shadow-sm p-4">
-          <div className="text-sm font-semibold text-sky-800">Unit terjual</div>
-          <div className="mt-1 text-2xl font-extrabold text-sky-900">{formatNumberID(totalVol)}</div>
-          <div className="text-xs text-slate-600">{transactions.length} transaksi</div>
-        </div>
-        <div className="rounded-xl border border-amber-300 bg-amber-50 shadow-sm p-4">
-          <div className="text-sm font-semibold text-amber-800">Harga rata-rata per unit</div>
-          <div className="mt-1 text-2xl font-extrabold text-amber-900">{formatRupiah(avg)}</div>
-          <div className="text-xs text-slate-600">per ton CO2e</div>
-        </div>
-      </div>
-
       {transactions.length === 0 ? (
         <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-600">
           Belum ada transaksi yang diisi operator untuk proyek ini.
@@ -439,10 +422,11 @@ export const TransactionsModule: React.FC<{ modules: Mods; project: CarbonProjec
       <>
 
       {/* Desktop/tablet: tabel ringkas dengan kolom prioritas */}
-      <div className="mt-4 hidden md:block overflow-hidden rounded-xl border border-slate-200">
-        <table className="w-full text-left text-sm">
+      <div className="mt-4 hidden md:block overflow-hidden rounded-xl border border-slate-300">
+        {/* Garis antarkolom dan antarbaris dibuat jelas agar tabel mudah dibaca. */}
+        <table className="w-full text-left text-sm border-collapse [&_th]:border [&_td]:border [&_th]:border-slate-300 [&_td]:border-slate-300 [&_tr>*:first-child]:border-l-0 [&_tr>*:last-child]:border-r-0 [&_thead_th]:border-t-0 [&_tbody_tr:last-child>td]:border-b-0">
           <caption className="sr-only">Daftar transaksi penjualan unit karbon</caption>
-          <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-600">
+          <thead className="bg-slate-100 text-xs font-bold uppercase tracking-wide text-slate-600">
             <tr>
               <th scope="col" className="py-3 px-4">Tanggal</th>
               <th scope="col" className="py-3 px-4 text-right">Volume</th>
@@ -469,25 +453,13 @@ export const TransactionsModule: React.FC<{ modules: Mods; project: CarbonProjec
               </tr>
             ))}
           </tbody>
-          <tfoot className="bg-slate-50 font-bold tabular-nums">
-            <tr>
-              <td className="py-3 px-4">Total</td>
-              <td className="py-3 px-4 text-right">{formatNumberID(totalVol)} unit</td>
-              <td className="py-3 px-4 text-right whitespace-nowrap">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Rata-rata</span>
-                <span className="block text-slate-900">{formatRupiah(avg)}</span>
-              </td>
-              <td className="py-3 px-4 text-right text-brand-700">{formatRupiah(totalVal, true)}</td>
-              <td colSpan={2} />
-            </tr>
-          </tfoot>
         </table>
       </div>
 
       {/* Ponsel: kartu per transaksi */}
       <ul className="mt-4 md:hidden space-y-3">
         {transactions.map((tx) => (
-          <li key={tx.id} className="rounded-xl border border-slate-200 p-4">
+          <li key={tx.id} className="rounded-xl border border-slate-300 p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="font-semibold text-slate-900 tabular-nums">{formatDateID(tx.date)}</div>
@@ -515,11 +487,26 @@ export const TransactionsModule: React.FC<{ modules: Mods; project: CarbonProjec
             </dl>
           </li>
         ))}
-        <li className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm font-bold tabular-nums flex justify-between">
-          <span>Total {formatNumberID(totalVol)} unit</span>
-          <span className="text-brand-700">{formatRupiah(totalVal, true)}</span>
-        </li>
       </ul>
+
+      {/* Ringkasan total dipisah dari tabel menjadi kartu berwarna, urut sesuai kolom tabel. */}
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
+        <div className="rounded-xl border border-sky-300 bg-sky-50 shadow-sm p-4">
+          <div className="text-sm font-semibold text-sky-800">Total volume</div>
+          <div className="mt-1 text-2xl font-extrabold text-sky-900">{formatNumberID(totalVol)} <span className="text-sm font-semibold">unit</span></div>
+          <div className="text-xs text-slate-600">{transactions.length} transaksi</div>
+        </div>
+        <div className="rounded-xl border border-amber-300 bg-amber-50 shadow-sm p-4">
+          <div className="text-sm font-semibold text-amber-800">Rata-rata harga / unit</div>
+          <div className="mt-1 text-2xl font-extrabold text-amber-900">{formatRupiah(avg)}</div>
+          <div className="text-xs text-slate-600">per ton karbon</div>
+        </div>
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 shadow-sm p-4">
+          <div className="text-sm font-semibold text-emerald-800">Total nilai</div>
+          <div className="mt-1 text-2xl font-extrabold text-emerald-900">{formatRupiah(totalVal, true)}</div>
+          <div className="text-xs text-slate-600">{formatRupiah(totalVal)}</div>
+        </div>
+      </div>
 
       <Disclosure className="mt-4" summary="Lihat rincian pembeli, tujuan offset, dan nomor seri tiap transaksi">
         <ul className="space-y-3">

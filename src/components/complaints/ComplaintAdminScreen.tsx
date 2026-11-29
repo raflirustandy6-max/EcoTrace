@@ -14,7 +14,7 @@ import {
   type RoleId,
 } from '../../../shared/complaints';
 import { ApiError, apiDownload, apiForm, apiGet, apiSend, formatBytes, formatDateTimeID } from './api';
-import { Field, PRIORITY_COLORS, ROLE_DISPLAY, StatusBadge, StatusStepper, VISIBLE_STATUSES, actorLabel, btnPrimary, PasswordInput, btnSecondary, cardCls, inputCls, loginCardCls } from './ui';
+import { Field, PRIORITY_COLORS, ROLE_DISPLAY, StatusBadge, StatusStepper, VISIBLE_STATUSES, actorLabel, btnPrimary, PasswordInput, btnSecondary, cardCls, inputCls, loginCardCls, LoginBackdrop } from './ui';
 
 interface StaffUser {
   sub: string;
@@ -59,7 +59,8 @@ export const ComplaintAdminScreen: React.FC<{ onExit: () => void }> = ({ onExit 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+    <div className="relative isolate min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+      {(!token || !user) && <LoginBackdrop image="assets/login/latar-panel-pengawasan.jpg" />}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-10 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Lock, LogOut, Mail } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { IconButton } from './ui';
-import { Field, PasswordInput, btnPrimary, inputCls, loginCardCls } from './complaints/ui';
+import { Field, LoginBackdrop, PasswordInput, btnPrimary, inputCls, loginCardCls } from './complaints/ui';
 
 /** Akun demo Panel Operator. Ditampilkan sebagai tulisan samar (placeholder) di kolom isian. */
 export const OPERATOR_DEMO_EMAIL = 'operator@karbonkita.id';
@@ -41,7 +41,8 @@ export const OperatorLoginScreen: React.FC<Props> = ({ onLogin, onExit }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+    <div className="relative isolate min-h-screen bg-slate-50 flex flex-col font-sans text-slate-800">
+      <LoginBackdrop image="assets/login/latar-panel-operator.jpg" />
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-10 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <BrandLogo size="lg" subtitle="Panel Operator" className="shrink-0" />

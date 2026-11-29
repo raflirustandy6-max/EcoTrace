@@ -3,7 +3,7 @@ import { CheckCircle2, Circle, Clock, ExternalLink, Info, Lock } from 'lucide-re
 import { COMPLAINT_STATUSES, statusInfo, type ComplaintStatusId } from '../../../shared/complaints';
 
 export const inputCls =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-brand-700/15 transition';
+  'w-full rounded-xl border border-slate-400 shadow-xs hover:border-slate-500 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-brand-700/15 transition';
 export const inputErrCls = 'border-rose-400 focus:border-rose-500 focus:ring-rose-200';
 export const btnPrimary =
   'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-900 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition cursor-pointer';
@@ -166,3 +166,11 @@ export const PasswordInput: React.FC<{
 
 /** Kotak halaman masuk: bingkai hijau tegas agar mudah terlihat di latar abu-abu. */
 export const loginCardCls = 'rounded-2xl border-2 border-brand-600 bg-white shadow-[0_8px_24px_-12px_rgba(20,108,56,0.35)]';
+
+/** Latar foto untuk halaman masuk, dengan lapisan hijau tipis agar foto tetap terlihat jelas. */
+export const LoginBackdrop: React.FC<{ image: string }> = ({ image }) => (
+  <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <img src={`${import.meta.env.BASE_URL}${image}`} alt="" className="h-full w-full object-cover object-center" />
+    <div className="absolute inset-0 bg-brand-950/25" />
+  </div>
+);

@@ -95,7 +95,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           referrerPolicy="no-referrer"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-brand-950/85" aria-hidden="true" />
+        {/* Lapisan hijau tipis agar foto tetap terlihat; sedikit lebih gelap di bawah supaya teks tetap terbaca. */}
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-950/55 via-brand-950/35 to-brand-950/60" aria-hidden="true" />
         <div className="relative z-10 flex h-full flex-col px-6 py-8 sm:px-10 lg:px-14 lg:py-12">
           {/* Logo tetap di kiri atas; blok penjelasan berada di tengah vertikal, sejajar dengan panel masuk di kanan. */}
           <div className="flex items-center gap-3 lg:absolute lg:top-12 lg:left-14">
@@ -103,10 +104,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           </div>
 
           <div className="mt-8 lg:my-auto lg:py-28 max-w-xl">
-            <h1 id="login-intro-title" className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            <h1 id="login-intro-title" className="[text-shadow:0_2px_12px_rgba(0,0,0,0.45)] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               Portal Keterbukaan Proyek Karbon untuk Warga
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-emerald-50/90">
+            <p className="mt-4 text-base leading-relaxed text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">
               KarbonKita adalah portal transparansi yang membuka informasi proyek karbon hutan dan energi bersih kepada
               publik. Melalui portal ini, siapa pun dapat mengetahui pemilik manfaat proyek, nilai penjualan karbon, serta
               memastikan masyarakat sekitar menerima bagi hasil yang menjadi haknya.
@@ -114,7 +115,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
             <ul className="mt-7 grid auto-rows-fr gap-3 sm:grid-cols-2">
               {WHAT_YOU_SEE.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-3 rounded-xl bg-white/[0.07] border border-white/10 p-3.5">
+                <li key={title} className="flex gap-3 rounded-xl bg-brand-950/45 backdrop-blur-sm border border-white/15 p-3.5">
                   <Icon className="w-5 h-5 shrink-0 text-emerald-300 mt-0.5" aria-hidden="true" />
                   <div>
                     <div className="text-sm font-bold">{title}</div>

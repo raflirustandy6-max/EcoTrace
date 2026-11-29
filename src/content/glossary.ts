@@ -13,12 +13,12 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   karbon: {
     term: 'Kredit / unit karbon',
     short:
-      'Sertifikat yang mewakili 1 ton emisi gas rumah kaca (setara CO2) yang berhasil dicegah atau diserap, misalnya karena hutan dijaga. Unit ini bisa dijual kepada pihak yang ingin mengimbangi emisinya.',
+      'Sertifikat yang mewakili 1 ton karbon, yaitu 1 ton gas rumah kaca yang berhasil dicegah atau diserap, misalnya karena hutan dijaga. Unit ini bisa dijual kepada pihak yang ingin mengimbangi emisinya.',
   },
   tco2e: {
-    term: 'tCO2e',
+    term: 'ton karbon',
     short:
-      'Ton setara karbon dioksida. Satuan untuk menghitung emisi gas rumah kaca. Satu unit karbon biasanya sama dengan 1 tCO2e.',
+      'Satuan jumlah gas rumah kaca (penyebab pemanasan bumi) yang dicegah atau diserap proyek, 1 ton karbon = 1 unit karbon.',
   },
   offset: {
     term: 'Offset karbon',
@@ -68,9 +68,9 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
       'Sistem Registri Unit Karbon: buku catatan resmi nasional tempat proyek dan unit karbon didaftarkan agar tidak dihitung dua kali.',
   },
   spegrk: {
-    term: 'SPE-GRK',
+    term: 'Sertifikat resmi unit karbon',
     short:
-      'Sertifikat Pengurangan Emisi Gas Rumah Kaca: bentuk resmi unit karbon di Indonesia. Setiap unit punya nomor seri.',
+      'Sertifikat Pengurangan Emisi Gas Rumah Kaca (disingkat SPE-GRK): bukti resmi dari pemerintah bahwa sebuah proyek benar-benar mengurangi gas rumah kaca. Setiap unit punya nomor seri.',
   },
   nomorSeri: {
     term: 'Nomor seri unit',

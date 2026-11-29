@@ -83,7 +83,7 @@ const CITIZEN_FAQ_LIST: CitizenFaqItem[] = [
     id: 'faq-2',
     question: 'Bagaimana cara warga mengecek apakah klaim karbon perusahaan itu benar (Anti-Greenwashing)?',
     answer:
-      'Pada grafik "Klaim Perusahaan vs. Hasil Verifikasi Lapangan" di portal KarbonKita, warga dapat membandingkan langsung angka ton CO2e yang diklaim perusahaan (batang hijau toska) dengan hasil pemeriksaan auditor independen (batang biru). Jika selisihnya jauh lebih rendah, proyek tersebut akan diberi penanda pengawasan agar masyarakat waspada terhadap potensi greenwashing.',
+      'Pada grafik "Klaim Perusahaan vs. Hasil Verifikasi Lapangan" di portal KarbonKita, warga dapat membandingkan langsung angka ton karbon yang diklaim perusahaan (batang hijau toska) dengan hasil pemeriksaan auditor independen (batang biru). Jika selisihnya jauh lebih rendah, proyek tersebut akan diberi penanda pengawasan agar masyarakat waspada terhadap potensi greenwashing.',
   },
   {
     id: 'faq-3',
@@ -941,7 +941,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                 <Card className="flex flex-col">
                   <h3 className="text-lg font-bold text-slate-900">Klaim Emisi dan Hasil Verifikasi</h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Dalam ton CO2e. Batang abu-abu menunjukkan klaim pengembang dan batang hijau menunjukkan hasil verifikasi independen.
+                    Dalam ton karbon. Batang abu-abu menunjukkan klaim pengembang dan batang hijau menunjukkan hasil verifikasi independen.
                   </p>
                   <div className="mt-5 w-full overflow-x-auto">
                     {(() => {
@@ -1333,7 +1333,7 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                         value={claimedTon > 0 ? `${verificationRatio}%` : 'Belum diisi'}
                         measures={
                           claimedTon > 0
-                            ? `${formatNumberID(verifiedTon)} dari ${formatNumberID(claimedTon)} ton CO2e lolos pemeriksaan lapangan.`
+                            ? `${formatNumberID(verifiedTon)} dari ${formatNumberID(claimedTon)} ton karbon lolos pemeriksaan lapangan.`
                             : 'Klaim dan hasil verifikasi emisi belum diisi operator.'
                         }
                       />
@@ -1453,8 +1453,8 @@ export const OpenPublikScreen: React.FC<OpenPublikScreenProps> = ({
                               <CheckCircle2 className="w-4 h-4 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
                               <span>
                                 <strong className="text-slate-900">Klaim vs pemeriksaan lapangan:</strong> perusahaan mengklaim{' '}
-                                <strong className="tabular-nums">{formatNumberID(claimedTon)} ton CO2e</strong>; pemeriksa independen
-                                mengesahkan <strong className="tabular-nums">{formatNumberID(verifiedTon)} ton CO2e</strong> (
+                                <strong className="tabular-nums">{formatNumberID(claimedTon)} ton karbon</strong>; pemeriksa independen
+                                mengesahkan <strong className="tabular-nums">{formatNumberID(verifiedTon)} ton karbon</strong> (
                                 {verificationRatio}% terbukti).
                               </span>
                             </li>

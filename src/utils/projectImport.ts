@@ -73,8 +73,8 @@ export const IMPORT_FIELDS: ImportField[] = [
   { key: 'registrationStage', label: 'Tahap Registrasi (1-5)', type: 'stage', aliases: ['tahap registrasi', 'tahapan'], hint: 'Angka 1–5.', example: 2 },
   { key: 'validationDate', label: 'Tanggal Validasi', type: 'date', aliases: [], hint: 'Format tanggal: 18/03/2026 atau 2026-03-18.', example: '2026-02-14' },
   { key: 'verificationDate', label: 'Tanggal Verifikasi', type: 'date', aliases: ['tanggal pemeriksaan'], hint: '', example: '2026-06-01' },
-  { key: 'claimedReductionTon', label: 'Klaim Emisi (tCO2e)', type: 'number', aliases: ['klaim', 'klaim pengurangan emisi'], hint: '', example: 10000 },
-  { key: 'verifiedReductionTon', label: 'Hasil Verifikasi (tCO2e)', type: 'number', aliases: ['terverifikasi', 'hasil verifikasi independen'], hint: '', example: 9500 },
+  { key: 'claimedReductionTon', label: 'Klaim Emisi (ton karbon)', type: 'number', aliases: ['klaim', 'klaim pengurangan emisi'], hint: '', example: 10000 },
+  { key: 'verifiedReductionTon', label: 'Hasil Verifikasi (ton karbon)', type: 'number', aliases: ['terverifikasi', 'hasil verifikasi independen'], hint: '', example: 9500 },
   { key: 'bufferPct', label: 'Buffer (%)', type: 'percent', aliases: ['buffer'], hint: '5–30.', example: 10 },
   { key: 'vintageYear', label: 'Tahun Vintage', type: 'text', aliases: ['vintage'], hint: '', example: '2026' },
   ...PROJECT_DOCUMENT_TYPES.flatMap((t): ImportField[] => [
@@ -89,7 +89,7 @@ export const IMPORT_FIELDS: ImportField[] = [
 export const TRANSACTION_FIELDS: ImportField[] = [
   { key: 'projectRef', label: 'Project ID', type: 'text', required: true, hint: 'Sama dengan Project ID di lembar Proyek.', example: 'CONTOH-001' },
   { key: 'date', label: 'Tanggal', type: 'date', required: true, hint: '', example: '2026-03-18' },
-  { key: 'volumeUnits', label: 'Volume (unit)', type: 'number', required: true, hint: '1 unit = 1 tCO2e.', example: 1000 },
+  { key: 'volumeUnits', label: 'Volume (unit)', type: 'number', required: true, hint: '1 unit = 1 ton karbon.', example: 1000 },
   { key: 'pricePerUnitIDR', label: 'Harga per Unit (Rp)', type: 'currency', required: true, hint: '', example: 100000 },
   { key: 'channel', label: 'Jalur', type: 'text', hint: 'Bursa Karbon atau Perdagangan Langsung.', example: 'Bursa Karbon' },
   { key: 'buyerType', label: 'Jenis Pembeli', type: 'text', hint: '', example: 'Pembeli Contoh' },

@@ -63,6 +63,11 @@ export type RegistrationStageName =
   | '4. Penerbitan Unit Karbon (SPE-GRK)'
   | '5. Pemantauan & Bagi Hasil Berkelanjutan';
 
+/** Nama tahap untuk ditampilkan: singkatan teknis diganti kata yang mudah dipahami (nilai data tidak berubah). */
+export function registrationStageLabel(stage: RegistrationStageName): string {
+  return stage.replace(' (SPE-GRK)', ' (Sertifikat Resmi)');
+}
+
 export const REGISTRATION_STAGES: RegistrationStageName[] = [
   '1. Pendaftaran & Data Umum',
   '2. Validasi DRAM / PDD',
@@ -101,7 +106,7 @@ export interface CarbonSerialBlock {
 export interface CarbonUnitTrackingInfo {
   vintageYear: string;
   registryPrefix: string;
-  issuedUnits: number; // 1 unit = 1 tCO2e terverifikasi
+  issuedUnits: number; // 1 unit = 1 ton karbon terverifikasi
   bufferPct: number;
   bufferUnits: number;
   transferredUnits: number;
@@ -645,8 +650,8 @@ export function calculateProjectCpir(args: {
       shortExplanation:
         ratio >= 90
           ? `Tingkat kesesuaian klaim terhadap audit lapangan sangat tinggi (${ratio}% terverifikasi oleh LVV independen).`
-          : `Terdapat selisih material antara klaim proyek dan hasil verifikasi lapangan (${ratio}% terverifikasi; koreksi ${formatNumberID(verification.discrepancyTon)} tCO2e).`,
-      assessmentBasis: `Rasio verifikasi ${formatNumberID(verification.verifiedReductionTon)} / ${formatNumberID(verification.claimedReductionTon)} tCO2e (${ratio}%) oleh ${verification.vvbName || 'LVV (belum diisi)'}.`,
+          : `Terdapat selisih material antara klaim proyek dan hasil verifikasi lapangan (${ratio}% terverifikasi; koreksi ${formatNumberID(verification.discrepancyTon)} ton karbon).`,
+      assessmentBasis: `Rasio verifikasi ${formatNumberID(verification.verifiedReductionTon)} / ${formatNumberID(verification.claimedReductionTon)} ton karbon (${ratio}%) oleh ${verification.vvbName || 'LVV (belum diisi)'}.`,
     },
     {
       id: 'beneficial_ownership',
@@ -764,11 +769,11 @@ export function resolveProjectIntegrityModules(
       : claimedReductionTon === 0
         ? 'Hasil verifikasi sudah diisi, tetapi klaim pengurangan emisi perusahaan belum diisi sehingga rasio belum dapat dihitung.'
         : verificationRatioPct >= 95
-          ? `Verifikasi lapangan mengonfirmasi ${verificationRatioPct}% klaim proyek (${formatNumberID(verifiedReductionTon)} tCO2e).`
-          : `Auditor independen mengoreksi ${formatNumberID(discrepancyTon)} tCO2e (hanya ${verificationRatioPct}% klaim yang disahkan) untuk mencegah over-crediting/greenwashing.`,
+          ? `Verifikasi lapangan mengonfirmasi ${verificationRatioPct}% klaim proyek (${formatNumberID(verifiedReductionTon)} ton karbon).`
+          : `Auditor independen mengoreksi ${formatNumberID(discrepancyTon)} ton karbon (hanya ${verificationRatioPct}% klaim yang disahkan) untuk mencegah over-crediting/greenwashing.`,
   };
 
-  // Pelacakan unit karbon (1 unit = 1 ton CO2e terverifikasi)
+  // Pelacakan unit karbon (1 unit = 1 ton karbon terverifikasi)
   const issuedUnits = verifiedReductionTon;
   const bufferPct =
     project.bufferPct === undefined || project.bufferPct === null || Number.isNaN(Number(project.bufferPct))

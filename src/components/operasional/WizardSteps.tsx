@@ -9,6 +9,7 @@ import {
   PROJECT_CATEGORIES,
   PROJECT_DOCUMENT_TYPES,
   REGISTRATION_STAGES,
+  registrationStageLabel,
   TRANSACTION_CHANNELS,
   calculateBenefitBreakdown,
   formatNumberID,
@@ -232,7 +233,7 @@ export const Step5Docs: React.FC<StepProps> = ({ p, update, errors }) => {
             <select {...a} className={`${inputCls} ${p.registrationStage ? '' : 'text-slate-400'} [&>option]:text-slate-900`} value={p.registrationStage ?? ''} onChange={(e) => update({ registrationStage: (e.target.value || undefined) as RegistrationStageName | undefined })}>
               <option value="">Pilih tahap registrasi</option>
               {REGISTRATION_STAGES.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>{registrationStageLabel(s)}</option>
               ))}
             </select>
           )}
@@ -243,12 +244,12 @@ export const Step5Docs: React.FC<StepProps> = ({ p, update, errors }) => {
         <Field id="f-verificationDate" label="Tanggal verifikasi / pemeriksaan">
           {(a) => <input {...a} type="date" className={inputCls} value={p.verificationDate ?? ''} onChange={(e) => update({ verificationDate: e.target.value })} />}
         </Field>
-        <Field id="f-claimed" label="Klaim pengurangan emisi (tCO2e)" required error={errors.claimedReductionTon}>
+        <Field id="f-claimed" label="Klaim pengurangan emisi (ton karbon)" required error={errors.claimedReductionTon}>
           {(a) => <input {...a} type="number" min={0} step="any" className={`${inputCls} tabular-nums`} value={p.claimedReductionTon ?? ''} onChange={(e) => update({ claimedReductionTon: e.target.value === '' ? undefined : Math.round(toNum(e.target.value)) })} />}
         </Field>
         <Field
           id="f-verified"
-          label="Hasil verifikasi independen (tCO2e)"
+          label="Hasil verifikasi independen (ton karbon)"
           required
           error={errors.verifiedReductionTon}
           hint={m.verification.claimedReductionTon > 0 ? <>Terbukti <Ex>{m.verification.verificationRatioPct}%</Ex> dari klaim</> : undefined}
