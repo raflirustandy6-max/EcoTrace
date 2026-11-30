@@ -179,7 +179,7 @@ const StaffLogin: React.FC<{ onLogin: (token: string, user: StaffUser) => void }
           </Field>
         )}
         <Field id="staff-pass" label="Kata sandi" required>
-          <PasswordInput id="staff-pass" value={password} onChange={setPassword} placeholder={isDemo ? 'demo123' : undefined} autoComplete={isDemo ? 'off' : 'current-password'} />
+          <PasswordInput id="staff-pass" value={password} onChange={setPassword} placeholder={isDemo ? 'Kata sandi demo: demo123' : undefined} autoComplete={isDemo ? 'off' : 'current-password'} />
         </Field>
         {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
         <button type="submit" disabled={busy} className={`${btnPrimary} w-full disabled:opacity-60`}>

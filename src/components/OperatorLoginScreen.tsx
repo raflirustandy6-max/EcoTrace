@@ -77,7 +77,7 @@ export const OperatorLoginScreen: React.FC<Props> = ({ onLogin, onExit }) => {
               </div>
             </Field>
             <Field id="op-pass" label="Kata sandi" required>
-              <PasswordInput id="op-pass" value={password} onChange={setPassword} placeholder={OPERATOR_DEMO_PASSWORD} autoComplete="off" />
+              <PasswordInput id="op-pass" value={password} onChange={setPassword} placeholder={`Kata sandi demo: ${OPERATOR_DEMO_PASSWORD}`} autoComplete="off" />
             </Field>
             <div className="flex items-center justify-between gap-3 text-sm">
               <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -90,7 +90,7 @@ export const OperatorLoginScreen: React.FC<Props> = ({ onLogin, onExit }) => {
             </div>
             {forgotInfo && (
               <p role="status" className="rounded-xl border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-xs text-sky-800">
-                Atur ulang kata sandi belum tersedia di versi demo. Gunakan akun yang tertulis samar di kolom isian.
+                Atur ulang kata sandi belum tersedia di versi demo. Gunakan akun demo yang tertulis samar di kolom isian.
               </p>
             )}
             {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}

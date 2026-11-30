@@ -145,7 +145,7 @@ export const PasswordInput: React.FC<{
       <input
         id={id}
         type={show ? 'text' : 'password'}
-        className={`${inputCls} pl-10 pr-24`}
+        className={`${inputCls} pl-10 ${show ? 'pr-32' : 'pr-16'}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
